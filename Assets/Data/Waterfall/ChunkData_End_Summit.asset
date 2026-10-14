@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90bfe5551dcf7214faeab3dfc7d0c1ba, type: 3}
+  m_Name: ChunkData_End_Summit
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Waterfall.ChunkDataSO
+  prefab: {fileID: 6352431918300313663, guid: 336c798553ba8264692bdf7e52a7cbf4, type: 3}
+  chunkType: 4
+  difficulty: 1
+  selectionWeight: 10
+  minStageIndex: 9
+  maxStageIndex: 9
+  maxConsecutiveSpawns: 1
+  notes: Stage summit with wide golden clear platform.
