@@ -57,10 +57,7 @@ namespace KoiGame.Predators
             var enemyBase = stompableTarget as EnemyBase;
             if (enemyBase != null)
             {
-                if (enemyBase.IsValidStomp(player, playerCol))
-                {
-                    stompableTarget.OnStomped(player);
-                }
+                enemyBase.TryResolvePlayerContact(player, playerCol);
             }
             else
             {

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2278012384252060683}
   - component: {fileID: 8396494116513714262}
   - component: {fileID: 8399926778177965593}
+  - component: {fileID: 3378763424731696798}
   m_Layer: 0
   m_Name: KoiPlayer
   m_TagString: Untagged
@@ -149,15 +150,15 @@ MonoBehaviour:
   leapDuration: 0.9
   leapCooldown: 0.15
   leapBufferTime: 0.12
-  leapScaleAmplitude: 1
-  leapSteerMult: 0.4
+  leapScaleAmplitude: 1.1
   koiBody: {fileID: 5722615462200643178}
-  hurtDuration: 1.5
-  hurtScaleAmplitude: 0.4
-  hurtScaleUpTime: 0.2
-  hurtUpwardImpulse: 12
+  leapSteerMult: 0.4
+  hurtDuration: 1.3
+  hurtScaleAmplitude: 0.65
+  hurtScaleUpTime: 0.3
+  hurtUpwardImpulse: 8
   hurtHorizontalRecoil: 5
-  hurtSteerMult: 0.6
+  hurtSteerMult: 0.4
   baseGravity: 21
   fallGravityMult: 1.85
   maxFallSpeed: 8
@@ -172,6 +173,10 @@ MonoBehaviour:
   ceilingCheckOffset: {x: 0, y: 0.27}
   ceilingCheckSize: {x: 0.23, y: 0.05}
   ceilingBumpRecoil: 3
+  bumpHangDuration: 0.11
+  bumpSfx: {fileID: 8300000, guid: df5857cdaabdb1d4e91e570ad9e01a52, type: 3}
+  bumpSfxPitch: 1
+  bumpSfxVolume: 0.5
   layerBumpSettings: []
   solidLayers:
     serializedVersion: 2
@@ -187,11 +192,15 @@ MonoBehaviour:
   dartSfx: {fileID: 8300000, guid: 6fab0f7f5ef3ecb45be4e9e7807a3051, type: 3}
   leapSfx: {fileID: 8300000, guid: 6fab0f7f5ef3ecb45be4e9e7807a3051, type: 3}
   stompSfx: {fileID: 0}
-  hurtSfx: {fileID: 0}
+  hurtSfx: {fileID: 8300000, guid: b64e8ba73bcc27f41a8815a97099f548, type: 3}
   dartSfxPitch: 1
+  dartSfxVolume: 1
   leapSfxPitch: 0.6
+  leapSfxVolume: 1
   stompSfxPitch: 1
+  stompSfxVolume: 1
   hurtSfxPitch: 1
+  hurtSfxVolume: 1
   sfxPitchVariance: 0.1
   audioSource: {fileID: 0}
 --- !u!70 &2278012384252060683
@@ -246,6 +255,20 @@ MonoBehaviour:
   maxCharges: 3
   currentCharges: 3
 --- !u!114 &8399926778177965593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3472995936282735502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 795c80d9f5666a04f8dd4dce3dfad0b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiHealth
+  maxHealth: 3
+  invincibilityDuration: 1.2
+--- !u!114 &3378763424731696798
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -393,3 +416,221 @@ MonoBehaviour:
   defaultSortingOrder: 1
   leapOrHurtSortingOrder: 3
   groundedSortingOrder: 3
+  enableStretch: 1
+  landingStretch:
+    targetScale: {x: 1.31, y: 0.72}
+    duration: 0.2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -2.5
+        outSlope: -2.5
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.12
+        inSlope: -0.4
+        outSlope: -0.4
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  dartStretch:
+    targetScale: {x: 0.78, y: 1.35}
+    duration: 0.22
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -2.5
+        outSlope: -2.5
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.12
+        inSlope: -0.4
+        outSlope: -0.4
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  stompStretch:
+    targetScale: {x: 0.78, y: 1.35}
+    duration: 0.22
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -2.5
+        outSlope: -2.5
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.12
+        inSlope: -0.4
+        outSlope: -0.4
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  ceilingBumpStretch:
+    targetScale: {x: 1.25, y: 0.75}
+    duration: 0.18
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -2.5
+        outSlope: -2.5
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.12
+        inSlope: -0.4
+        outSlope: -0.4
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  hurtStretch:
+    targetScale: {x: 1.35, y: 1.35}
+    duration: 0.35
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -2.5
+        outSlope: -2.5
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.12
+        inSlope: -0.4
+        outSlope: -0.4
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  leapStretch:
+    targetScale: {x: 0.82, y: 1.35}
+    duration: 0.35
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -2.5
+        outSlope: -2.5
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.12
+        inSlope: -0.4
+        outSlope: -0.4
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  baseScale: {x: 7, y: 7, z: 7}

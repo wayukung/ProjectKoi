@@ -197,6 +197,7 @@ namespace KoiGame.Player
         private float inputX;
         private bool dartHeld;
         private bool dartReleased;
+        private bool dartStartedThisFixedUpdate;
 
         private float facingDir = 1f; // 1 = Right, -1 = Left (retains last moving direction)
 
@@ -519,6 +520,7 @@ namespace KoiGame.Player
         private void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
+            dartStartedThisFixedUpdate = false;
 
             // --- 0. GROUND DETECTION, COYOTE TIME & LEAP LANDING RESET ---
             Vector2 groundCheckPos = (Vector2)transform.position + groundCheckOffset;
@@ -642,7 +644,10 @@ namespace KoiGame.Player
             }
 
             // --- 2. DART SUSTAINED HOLD BOOST OR EARLY RELEASE ---
-            if (isDarting)
+            // Keep a newly started Dart active for at least this physics step.
+            // A quick tap can otherwise set dartReleased before this block runs,
+            // clearing IsDarting before enemy trigger callbacks are evaluated.
+            if (isDarting && !dartStartedThisFixedUpdate)
             {
                 if (dartHeld && dartHoldTimer > 0 && velocity.y > 0)
                 {
@@ -811,6 +816,7 @@ namespace KoiGame.Player
 
             velocity.y = dartBoostPower;
             isDarting = true;
+            dartStartedThisFixedUpdate = true;
             dartHoldTimer = maxDartHoldTime;
             dartCooldownTimer = dartCooldown;
 

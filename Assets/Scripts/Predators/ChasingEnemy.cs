@@ -3,6 +3,7 @@ using KoiGame.Player;
 
 namespace KoiGame.Predators
 {
+    [RequireComponent(typeof(EnemyMovement2D))]
     public class ChasingEnemy : EnemyBase
     {
         [Header("Chase Settings")]
@@ -11,15 +12,15 @@ namespace KoiGame.Predators
         [SerializeField] private bool chaseHorizontalOnly = false;
 
         private Transform playerTarget;
-        private Rigidbody2D rb;
+        private EnemyMovement2D movement;
 
         protected override void Awake()
         {
             base.Awake();
-            rb = GetComponent<Rigidbody2D>();
-            if (rb != null)
+            movement = GetComponent<EnemyMovement2D>();
+            if (movement == null)
             {
-                rb.freezeRotation = true;
+                movement = gameObject.AddComponent<EnemyMovement2D>();
             }
         }
 
@@ -69,29 +70,11 @@ namespace KoiGame.Predators
                     direction.Normalize();
                 }
 
-                if (rb != null)
-                {
-#if UNITY_6000_0_OR_NEWER
-                    rb.linearVelocity = direction * chaseSpeed;
-#else
-                    rb.velocity = direction * chaseSpeed;
-#endif
-                }
-                else
-                {
-                    transform.position = Vector2.MoveTowards(transform.position, targetPos, chaseSpeed * Time.fixedDeltaTime);
-                }
+                movement.TryMove(direction * Mathf.Max(0f, chaseSpeed), out _);
             }
             else
             {
-                if (rb != null)
-                {
-#if UNITY_6000_0_OR_NEWER
-                    rb.linearVelocity = Vector2.zero;
-#else
-                    rb.velocity = Vector2.zero;
-#endif
-                }
+                movement.TryMove(Vector2.zero, out _);
             }
         }
 

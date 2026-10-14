@@ -1,15 +1,24 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using KoiGame.Player;
 using KoiGame.Core;
 
 namespace KoiGame.Predators
 {
+    public enum EnemyKillMethod
+    {
+        Stomp,
+        Dart
+    }
+
     public abstract class EnemyBase : MonoBehaviour, IStompable
     {
         [Header("Health Settings")]
         [SerializeField] protected int maxHealth = 1;
         [SerializeField] protected int currentHealth = 1;
+
+        [Header("Attack Requirement")]
+        [Tooltip("Stomp enemies die from a valid landing. Dart enemies die only when the player contacts them while IsDarting.")]
+        [SerializeField] protected EnemyKillMethod killMethod = EnemyKillMethod.Stomp;
 
         [Header("Stomp Settings")]
         [SerializeField] protected float stompBouncePower = 14f;
@@ -25,14 +34,28 @@ namespace KoiGame.Predators
         [Range(0f, 1f)]
         [SerializeField] protected float stompSfxVolume = 1.0f;
 
+        [Header("Dart Kill Feedback")]
+        [Tooltip("Optional SFX played when a Dart kills this enemy")]
+        [SerializeField] protected AudioClip dartKillSfx;
+        [Range(0.1f, 3f)]
+        [SerializeField] protected float dartKillSfxPitch = 1.0f;
+        [Range(0f, 1f)]
+        [SerializeField] protected float dartKillSfxVolume = 1.0f;
+
         [Header("Damage Settings")]
         [SerializeField] protected int contactDamage = 1;
         [SerializeField] protected float knockbackForce = 12f;
 
         protected bool isDead;
+        private bool isDestroyed;
+        private int lastResolvedFrame = -1;
+        private KoiMovement lastResolvedPlayer;
 
         public float BouncePower => stompBouncePower;
         public bool RefillStaminaOnStomp => refillStaminaOnStomp;
+        public EnemyKillMethod KillMethod => killMethod;
+        public bool CanBeStomped => killMethod == EnemyKillMethod.Stomp;
+        public bool IsDeadForMovementCheck => isDead || isDestroyed;
 
         protected virtual void Awake()
         {
@@ -48,7 +71,7 @@ namespace KoiGame.Predators
                 }
             }
 
-            // Convert all enemy colliders to triggers (hurtbox system) so they don't physically push/block the player
+            // Enemy colliders are hurtboxes. Movement blockers are queried explicitly by EnemyMovement2D.
             Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
             foreach (var col in colliders)
             {
@@ -67,27 +90,41 @@ namespace KoiGame.Predators
             }
         }
 
-        private bool isDestroyed;
-
         protected virtual void OnDeath()
         {
             if (isDestroyed) return;
             isDestroyed = true;
             isDead = true;
 
-            // Immediately disable all colliders to halt any pending trigger callbacks in this physics step
+            DisableAllColliders();
+            Destroy(gameObject);
+        }
+
+        private void DisableAllColliders()
+        {
             Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
             for (int i = 0; i < colliders.Length; i++)
             {
                 colliders[i].enabled = false;
             }
+        }
 
-            Destroy(gameObject);
+        private void PlayOneShotAtPosition(AudioClip clip, float pitch, float volume, string objectName)
+        {
+            if (clip == null) return;
+
+            GameObject sfxObj = new GameObject(objectName);
+            sfxObj.transform.position = transform.position;
+            AudioSource sfxAudio = sfxObj.AddComponent<AudioSource>();
+            sfxAudio.clip = clip;
+            sfxAudio.pitch = Mathf.Clamp(pitch, 0.1f, 3f);
+            sfxAudio.volume = Mathf.Clamp01(volume);
+            sfxAudio.Play();
+            Destroy(sfxObj, clip.length + 0.1f);
         }
 
         public virtual void ApplyDamageToPlayer(KoiMovement player)
         {
-            // Single point of truth: dead/stomped enemies or already hurt players cannot receive contact damage
             if (isDead) return;
             if (player == null || player.IsLeaping || player.IsHurt) return;
 
@@ -109,16 +146,66 @@ namespace KoiGame.Predators
         }
 
         /// <summary>
-        /// Evaluates whether a collision with the player qualifies as a stomp:
-        /// - Player is not hurt and not dead.
-        /// - Player velocity is within downward/neutral stomp velocity window (vel.y <= maxUpwardStompVelocity).
-        /// - Player is vertically above the enemy (player's bottom is at or higher than enemy's center).
-        ///   This permits stomping enemies when airborne (landing from above) AND when grounded (enemy rising from below),
-        ///   while strictly rejecting horizontal side-collisions on the ground where both are on the same vertical level.
+        /// Resolves all enemy/player contact outcomes. This is the single entry point used by body and stomp hitboxes.
+        /// </summary>
+        public virtual bool TryResolvePlayerContact(KoiMovement player, Collider2D playerCollider = null)
+        {
+            if (isDead || player == null) return false;
+
+            // Root and child hurtboxes can report the same physics contact in one frame.
+            if (lastResolvedFrame == Time.frameCount && lastResolvedPlayer == player)
+            {
+                return true;
+            }
+
+            lastResolvedFrame = Time.frameCount;
+            lastResolvedPlayer = player;
+
+            if (killMethod == EnemyKillMethod.Dart)
+            {
+                if (player.IsDarting)
+                {
+                    KillByDart();
+                    return true;
+                }
+
+                // Leap remains safe passage for both enemy types.
+                ApplyDamageToPlayer(player);
+                return false;
+            }
+
+            if (player.IsLeaping || player.IsHurt)
+            {
+                return false;
+            }
+
+            if (IsValidStomp(player, playerCollider) && OnStomped(player))
+            {
+                return true;
+            }
+
+            ApplyDamageToPlayer(player);
+            return false;
+        }
+
+        private void KillByDart()
+        {
+            if (isDead) return;
+
+            // Mark and disable immediately so a second callback cannot damage or kill anything in this physics step.
+            isDead = true;
+            currentHealth = 0;
+            DisableAllColliders();
+            PlayOneShotAtPosition(dartKillSfx, dartKillSfxPitch, dartKillSfxVolume, "EnemyDartKillSFX");
+            OnDeath();
+        }
+
+        /// <summary>
+        /// Evaluates whether a collision with the player qualifies as a stomp.
         /// </summary>
         public virtual bool IsValidStomp(KoiMovement player, Collider2D playerCollider = null)
         {
-            if (isDead || player == null || player.IsHurt) return false;
+            if (!CanBeStomped || isDead || player == null || player.IsHurt || player.IsLeaping) return false;
             if (player.Velocity.y > maxUpwardStompVelocity) return false;
 
             if (playerCollider == null)
@@ -141,39 +228,16 @@ namespace KoiGame.Predators
         // --- IStompable Implementation ---
         public virtual bool OnStomped(KoiMovement player)
         {
-            // Single point of truth: cannot stomp if already dead or player is hurt
-            if (isDead) return false;
-            if (player == null || player.IsHurt) return false;
-
-            // Player must be positioned to perform a stomp (above enemy center)
+            if (!CanBeStomped || isDead || player == null || player.IsHurt || player.IsLeaping) return false;
             if (!IsValidStomp(player)) return false;
 
-            // Mark dead IMMEDIATELY before callbacks so no concurrent contact damage can fire
+            // Mark dead and disable colliders before player callbacks to eliminate trigger races.
             isDead = true;
+            DisableAllColliders();
+            PlayOneShotAtPosition(stompSfx, stompSfxPitch, stompSfxVolume, "EnemyStompSFX");
 
-            // Immediately disable all colliders to prevent any other trigger callbacks in the same step
-            Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
-            for (int i = 0; i < colliders.Length; i++)
-            {
-                colliders[i].enabled = false;
-            }
-
-            if (stompSfx != null)
-            {
-                GameObject sfxObj = new GameObject("EnemyStompSFX");
-                sfxObj.transform.position = transform.position;
-                AudioSource sfxAudio = sfxObj.AddComponent<AudioSource>();
-                sfxAudio.clip = stompSfx;
-                sfxAudio.pitch = stompSfxPitch;
-                sfxAudio.volume = Mathf.Clamp01(stompSfxVolume);
-                sfxAudio.Play();
-                Destroy(sfxObj, stompSfx.length + 0.1f);
-            }
-
-            // 1. Bounce player upward
             player.Bounce(stompBouncePower);
 
-            // 2. Recharge all stamina charges if configured
             if (refillStaminaOnStomp)
             {
                 var playerStamina = player.GetComponent<KoiStamina>();
@@ -183,46 +247,31 @@ namespace KoiGame.Predators
                 }
             }
 
-            // 3. Kill and destroy enemy
             currentHealth = 0;
             OnDeath();
             return true;
         }
 
-        // Legacy callbacks for direct triggers
+        // Legacy callback for direct triggers.
         public virtual void OnStompTriggerEntered(Collider2D collider)
         {
             if (isDead) return;
             var player = collider.GetComponentInParent<KoiMovement>();
-            if (player != null && IsValidStomp(player, collider))
+            if (player != null)
             {
-                OnStomped(player);
+                TryResolvePlayerContact(player, collider);
             }
         }
 
-        // --- MAIN BODY COLLISION (Damage Player) ---
         protected virtual void OnCollisionEnter2D(Collision2D collision)
         {
             if (isDead) return;
-
-            // Ignore if collision is on the StompReceiver2D child
             if (collision.otherCollider.GetComponent<StompReceiver2D>() != null) return;
 
             var playerMovement = collision.gameObject.GetComponentInParent<KoiMovement>();
-            if (playerMovement != null && !playerMovement.IsLeaping && !playerMovement.IsHurt)
+            if (playerMovement != null)
             {
-                if (IsValidStomp(playerMovement, collision.collider))
-                {
-                    if (OnStomped(playerMovement))
-                    {
-                        return;
-                    }
-                }
-
-                if (!isDead)
-                {
-                    ApplyDamageToPlayer(playerMovement);
-                }
+                TryResolvePlayerContact(playerMovement, collision.collider);
             }
         }
 
@@ -231,21 +280,9 @@ namespace KoiGame.Predators
             if (isDead) return;
 
             var playerMovement = collider.GetComponentInParent<KoiMovement>();
-            if (playerMovement == null || playerMovement.IsLeaping || playerMovement.IsHurt) return;
-
-            // Prioritize stomping if collision meets stomp condition (from above or enemy from below)
-            if (IsValidStomp(playerMovement, collider))
+            if (playerMovement != null)
             {
-                if (OnStomped(playerMovement))
-                {
-                    return; // Successfully stomped enemy! Player bounces and takes no damage.
-                }
-            }
-
-            // Otherwise, apply damage to player only if not dead
-            if (!isDead)
-            {
-                ApplyDamageToPlayer(playerMovement);
+                TryResolvePlayerContact(playerMovement, collider);
             }
         }
 
