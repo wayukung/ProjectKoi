@@ -151,8 +151,8 @@ MonoBehaviour:
   leapCooldown: 0.15
   leapBufferTime: 0.12
   leapScaleAmplitude: 1.1
-  koiBody: {fileID: 5722615462200643178}
   leapSteerMult: 0.4
+  koiBody: {fileID: 5722615462200643178}
   hurtDuration: 1.3
   hurtScaleAmplitude: 0.65
   hurtScaleUpTime: 0.3
