@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using KoiGame.Subrooms;
 
 namespace KoiGame.Waterfall
 {
@@ -27,7 +28,7 @@ namespace KoiGame.Waterfall
         [SerializeField] private bool autoPositionPlayerAtStart = true;
 
         [Tooltip("Vertical spawn offset above Chunk 0 Entry position.")]
-        [SerializeField] private float playerSpawnOffsetY = 0.5f;
+        [SerializeField] private float playerSpawnOffsetY = 0.8f;
 
         [Header("Continuous Outer Borders")]
         [Tooltip("Transform of left boundary border collider.")]
@@ -54,7 +55,93 @@ namespace KoiGame.Waterfall
 
         public IReadOnlyList<LevelChunk> ActiveChunks => activeChunks;
         public StageConfigSO StageConfig => stageConfig;
+        public bool GenerateOnStart { get => generateOnStart; set => generateOnStart = value; }
+        public Vector3 PlayerStartPosition => activeChunks.Count > 0
+            ? new Vector3(activeChunks[0].EntryPosition.x, activeChunks[0].EntryPosition.y + playerSpawnOffsetY, playerTransform != null ? playerTransform.position.z : 0f)
+            : transform.position;
         public float TotalStageHeight => activeChunks.Count > 0 ? (activeChunks[activeChunks.Count - 1].ExitPosition.y - activeChunks[0].EntryPosition.y) : 0f;
+
+        public bool TryGenerateStage(StageConfigSO config, out string error, bool positionPlayer = true)
+        {
+            if (config == null)
+            {
+                error = "Stage configuration is missing.";
+                return false;
+            }
+
+            if (!HasUsablePools(config))
+            {
+                error = $"{config.name} does not have usable start, middle, and summit chunk pools.";
+                return false;
+            }
+
+            Transform parentTransform = chunksContainer != null ? chunksContainer : transform;
+            UnityEngine.Random.State randomState = UnityEngine.Random.state;
+            var stagingRoot = new GameObject("__StageStaging").transform;
+            stagingRoot.SetParent(parentTransform, false);
+            stagingRoot.gameObject.SetActive(false);
+            var candidates = new List<LevelChunk>();
+            Vector3 nextSpawnPosition = stageOrigin != null ? stageOrigin.position : transform.position;
+            ChunkDataSO lastSpawnedData = null;
+            int consecutiveCount = 0;
+            try
+            {
+                for (int slot = 0; slot < config.totalChunks; slot++)
+                {
+                    ChunkDataSO selectedData = SelectChunkForSlot(config, slot, lastSpawnedData, consecutiveCount);
+                    if (selectedData == null || selectedData.prefab == null)
+                        throw new System.InvalidOperationException($"No valid chunk prefab for slot {slot}.");
+                    GameObject chunkObj = Instantiate(selectedData.prefab, nextSpawnPosition, Quaternion.identity, stagingRoot);
+                    chunkObj.name = $"Chunk_{slot:D2}_{selectedData.prefab.name}";
+                    LevelChunk chunk = chunkObj.GetComponent<LevelChunk>() ?? chunkObj.AddComponent<LevelChunk>();
+                    chunk.Data = selectedData;
+                    candidates.Add(chunk);
+                    nextSpawnPosition = chunk.ExitPosition;
+                    if (selectedData == lastSpawnedData) consecutiveCount++;
+                    else { lastSpawnedData = selectedData; consecutiveCount = 1; }
+                }
+                if (!SubroomGenerationPass.TryPopulate(candidates, config.subroomCatalog, SubroomGenerationPass.CreateSeed(randomState), out error))
+                    throw new System.InvalidOperationException(error);
+            }
+            catch (System.Exception exception)
+            {
+                UnityEngine.Random.state = randomState;
+                DestroyStageObject(stagingRoot.gameObject);
+                error = exception.Message;
+                return false;
+            }
+
+            UnityEngine.Random.state = randomState;
+
+            for (int i = activeChunks.Count - 1; i >= 0; i--)
+            {
+                if (activeChunks[i] == null) continue;
+                DestroyStageObject(activeChunks[i].gameObject);
+            }
+            activeChunks.Clear();
+            stageConfig = config;
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                candidates[i].transform.SetParent(parentTransform, true);
+                candidates[i].gameObject.SetActive(true);
+                activeChunks.Add(candidates[i]);
+            }
+            DestroyStageObject(stagingRoot.gameObject);
+            if (positionPlayer && autoPositionPlayerAtStart) PositionPlayerAtStart();
+            if (autoScaleBorders) AdjustBorders();
+
+            error = null;
+            return true;
+        }
+
+        private bool HasUsablePools(StageConfigSO config)
+        {
+            if (config.totalChunks < 2 || config.startChunkPool == null || config.startChunkPool.Count == 0
+                || config.endChunkPool == null || config.endChunkPool.Count == 0)
+                return false;
+            return config.totalChunks == 2
+                || (config.middleChunkPool != null && config.middleChunkPool.Count > 0);
+        }
 
         private void Start()
         {
@@ -70,76 +157,19 @@ namespace KoiGame.Waterfall
         [ContextMenu("Generate Stage")]
         public void GenerateStage()
         {
-            if (stageConfig == null)
-            {
-                Debug.LogError("[WaterfallGenerator] Cannot generate: StageConfigSO is missing!", this);
-                return;
-            }
-
-            ClearStage();
-
             int seed = useRandomSeed ? Random.Range(1, 1000000) : customSeed;
-            Random.InitState(seed);
-
-            // Container setup
-            Transform parentTransform = chunksContainer != null ? chunksContainer : transform;
-
-            Vector3 nextSpawnPosition = stageOrigin != null ? stageOrigin.position : transform.position;
-
-            ChunkDataSO lastSpawnedData = null;
-            int consecutiveCount = 0;
-
-            for (int slot = 0; slot < stageConfig.totalChunks; slot++)
+            var previousRandom = Random.state;
+            try
             {
-                ChunkDataSO selectedData = SelectChunkForSlot(slot, lastSpawnedData, consecutiveCount);
-                if (selectedData == null || selectedData.prefab == null)
+                Random.InitState(seed);
+                if (!TryGenerateStage(stageConfig, out string error))
                 {
-                    Debug.LogError($"[WaterfallGenerator] Failed to find valid chunk prefab for slot {slot}!", this);
-                    break;
+                    Debug.LogError($"[WaterfallGenerator] Cannot generate: {error}", this);
+                    return;
                 }
-
-                // Instantiate next chunk root directly at nextSpawnPosition
-                // Since LevelChunk's Entry is at local (0, 0, 0), this guarantees Entry coincides with nextSpawnPosition!
-                GameObject chunkObj = Instantiate(selectedData.prefab, nextSpawnPosition, Quaternion.identity, parentTransform);
-                chunkObj.name = $"Chunk_{slot:D2}_{selectedData.prefab.name}";
-
-                LevelChunk chunk = chunkObj.GetComponent<LevelChunk>();
-                if (chunk == null)
-                {
-                    chunk = chunkObj.AddComponent<LevelChunk>();
-                }
-
-                chunk.Data = selectedData;
-                activeChunks.Add(chunk);
-
-                // Prepare next spawn position for next chunk's Entry
-                nextSpawnPosition = chunk.ExitPosition;
-
-                // Track consecutive spawns
-                if (selectedData == lastSpawnedData)
-                {
-                    consecutiveCount++;
-                }
-                else
-                {
-                    lastSpawnedData = selectedData;
-                    consecutiveCount = 1;
-                }
+                Debug.Log($"[WaterfallGenerator] Generated '{stageConfig.stageName}' with {activeChunks.Count} chunks (Seed: {seed}).", this);
             }
-
-            // Position player at chunk 0 Entry
-            if (autoPositionPlayerAtStart && activeChunks.Count > 0)
-            {
-                PositionPlayerAtStart();
-            }
-
-            // Scale borders to cover full stage height
-            if (autoScaleBorders && activeChunks.Count > 0)
-            {
-                AdjustBorders();
-            }
-
-            Debug.Log($"[WaterfallGenerator] Successfully generated stage '{stageConfig.stageName}' with {activeChunks.Count} chunks. Total Height: {TotalStageHeight:F1} units (Seed: {seed}).", this);
+            finally { Random.state = previousRandom; }
         }
 
         /// <summary>
@@ -152,14 +182,7 @@ namespace KoiGame.Waterfall
             {
                 if (activeChunks[i] != null)
                 {
-                    if (Application.isPlaying)
-                    {
-                        Destroy(activeChunks[i].gameObject);
-                    }
-                    else
-                    {
-                        DestroyImmediate(activeChunks[i].gameObject);
-                    }
+                    DestroyStageObject(activeChunks[i].gameObject);
                 }
             }
             activeChunks.Clear();
@@ -179,6 +202,14 @@ namespace KoiGame.Waterfall
             }
         }
 
+        private static void DestroyStageObject(GameObject target)
+        {
+            if (target == null) return;
+            target.SetActive(false);
+            if (Application.isPlaying) Destroy(target);
+            else DestroyImmediate(target);
+        }
+
         [ContextMenu("Regenerate Stage")]
         public void RegenerateStage()
         {
@@ -189,8 +220,11 @@ namespace KoiGame.Waterfall
         /// Selects an appropriate ChunkDataSO for a given stage slot index using weighted random selection.
         /// </summary>
         private ChunkDataSO SelectChunkForSlot(int slotIndex, ChunkDataSO lastData, int consecutiveCount)
+            => SelectChunkForSlot(stageConfig, slotIndex, lastData, consecutiveCount);
+
+        private ChunkDataSO SelectChunkForSlot(StageConfigSO config, int slotIndex, ChunkDataSO lastData, int consecutiveCount)
         {
-            List<ChunkDataSO> rawPool = stageConfig.GetPoolForSlot(slotIndex);
+            List<ChunkDataSO> rawPool = config.GetPoolForSlot(slotIndex);
             if (rawPool == null || rawPool.Count == 0) return null;
 
             // Filter valid chunks for this slot
@@ -268,7 +302,11 @@ namespace KoiGame.Waterfall
 
                 if (playerTransform.TryGetComponent<Rigidbody2D>(out var rb))
                 {
+#if UNITY_6000_0_OR_NEWER
                     rb.linearVelocity = Vector2.zero;
+#else
+                    rb.velocity = Vector2.zero;
+#endif
                 }
             }
         }
