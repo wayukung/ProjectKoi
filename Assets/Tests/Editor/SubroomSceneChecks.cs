@@ -20,6 +20,16 @@ namespace KoiGame.Tests
             Expect(mainDoor.ArrivalTrigger == subDoor && subDoor.ArrivalTrigger == mainDoor, "paired arrival triggers missing");
             Expect(controller.ActiveRoom.CameraCenter != null, "camera center reference missing");
             Expect(UnityEngine.Resources.FindObjectsOfTypeAll<KoiGame.UI.SubroomPromptHUD>().Length > 0, "prompt missing");
+            var waterfall = GameObject.Find("Waterfall");
+            var shaderPause = waterfall.GetComponent<SubroomShaderPauseParticipant>();
+            Expect(shaderPause != null, "waterfall shader pause participant missing");
+            var renderer = waterfall.GetComponent<SpriteRenderer>();
+            var block = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(block);
+            shaderPause.SetPaused(true);
+            renderer.GetPropertyBlock(block);
+            Expect(block.GetVector("_RippleSpeed") == Vector4.zero, "waterfall shader speed did not pause");
+            shaderPause.SetPaused(false);
             return "SubroomSceneChecks: passed";
         }
     }

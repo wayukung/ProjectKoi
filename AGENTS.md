@@ -111,7 +111,7 @@
 
 ### 2.11 Subrooms
 * `SubroomController` owns explicit main-room/subroom references, paired `SubroomTrigger` doorways, fade transfer, combo landing-reset suppression, and stage-transition conflict guards. Doorway overlap is polled through explicit player-collider distance checks so Leap/trigger callback exclusions do not bypass it.
-* `SubroomWorldPauseGroup` freezes only explicitly assigned participant behaviours and rigidbodies, preserving their prior enabled/simulated states. Player physics, stamina, action timers, health recovery, HUD, and Unity time remain active while a doorway or subroom is occupied.
+* `SubroomWorldPauseGroup` freezes only explicitly assigned participant behaviours, rigidbodies, and shader pause participants, preserving their prior enabled/simulated states. The linked waterfall shader pauses its `_RippleSpeed` property through `SubroomShaderPauseParticipant`. Player physics, stamina, action timers, health recovery, HUD, and Unity time remain active while a doorway or subroom is occupied.
 * The subroom camera uses `KoiCameraController.LockPositionAt` with the room's explicit center anchor. Main-room follow is restored on return. Keyboard `E` and gamepad west/X confirm after a fresh release.
 * `SubroomPromptHUD` shows `E / X ENTER ROOM` while a doorway decision is active. `SampleScene` contains the linked demonstration room and both return/entry anchors.
 

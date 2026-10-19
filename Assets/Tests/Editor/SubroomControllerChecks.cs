@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using UnityEngine;
 using KoiGame.Player;
 using KoiGame.Subrooms;
@@ -15,13 +16,16 @@ namespace KoiGame.Tests
             var controller = UnityEngine.Object.FindAnyObjectByType<SubroomController>();
             var player = UnityEngine.Object.FindAnyObjectByType<KoiMovement>();
             Expect(controller != null && player != null, "subroom runtime references missing");
-            player.Teleport(Vector2.zero);
+            Expect(controller.ActiveRoom != null && controller.ActiveRoom.PauseGroup != null, "main room pause group missing");
+            var door = GameObject.Find("MainDoorway").GetComponent<SubroomTrigger>();
+            door.transform.position = player.transform.position;
+            player.Teleport(door.transform.position);
             Physics2D.SyncTransforms();
-            controller.SendMessage("Update");
+            typeof(SubroomController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
             Expect(controller.IsDecisionActive && controller.SelectedTrigger != null, "doorway overlap did not enter decision state");
-            player.Teleport(new Vector2(5f, 0f));
+            player.Teleport((Vector2)door.transform.position + Vector2.right * 5f);
             Physics2D.SyncTransforms();
-            controller.SendMessage("Update");
+            typeof(SubroomController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
             Expect(!controller.IsDecisionActive && controller.SelectedTrigger == null, "leaving doorway did not release decision state");
             return "SubroomControllerChecks: passed";
         }

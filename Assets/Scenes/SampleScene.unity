@@ -1921,7 +1921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Subrooms.SubroomRoom
   visualRoot: {fileID: 1431300420}
-  pauseGroup: {fileID: 0}
+  pauseGroup: {fileID: 1464434200}
   cameraCenter: {fileID: 444780404}
   arrivalAnchor: {fileID: 249958815}
 --- !u!114 &1464434200
@@ -1938,6 +1938,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Subrooms.SubroomWorldPauseGroup
   behaviours: []
   bodies: []
+  shaderParticipants: []
 --- !u!1 &1534379024
 GameObject:
   m_ObjectHideFlags: 0
@@ -2619,6 +2620,7 @@ MonoBehaviour:
   cameraController: {fileID: 519420034}
   cameraShake: {fileID: 519420035}
   transitionView: {fileID: 1426711836}
+  subroomController: {fileID: 0}
   ascentDuration: 0.4
   ascentDistance: 1.25
 --- !u!1 &1804177987
@@ -2885,6 +2887,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2061420022}
   - component: {fileID: 2061420021}
+  - component: {fileID: 2061420023}
   m_Layer: 0
   m_Name: Waterfall
   m_TagString: Untagged
@@ -2967,6 +2970,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2061420023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061420020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc2b8175c10dc1543b9edb3cf2a6b1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Subrooms.SubroomShaderPauseParticipant
+  targetRenderer: {fileID: 2061420021}
+  speedProperty: _RippleSpeed
+  pausedValue: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &2112272497
 GameObject:
   m_ObjectHideFlags: 0
@@ -3015,7 +3033,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Subrooms.SubroomRoom
   visualRoot: {fileID: 0}
-  pauseGroup: {fileID: 0}
+  pauseGroup: {fileID: 2112272500}
   cameraCenter: {fileID: 1999997156}
   arrivalAnchor: {fileID: 455722177}
 --- !u!114 &2112272500
@@ -3051,6 +3069,8 @@ MonoBehaviour:
   - {fileID: 1317432731}
   - {fileID: 711414024}
   - {fileID: 1325000685}
+  shaderParticipants:
+  - {fileID: 2061420023}
 --- !u!1 &2120857961
 GameObject:
   m_ObjectHideFlags: 0
