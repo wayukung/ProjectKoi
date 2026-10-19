@@ -32,6 +32,10 @@ namespace KoiGame.Subrooms
         private bool inputReleaseRequired;
         private bool comboProtected;
         private Coroutine transitionRoutine;
+        private SubroomTrigger transferDoor;
+        private SubroomTrigger transferArrivalDoor;
+        private SubroomRoom transferDestination;
+        private Vector3 mainReturnPosition;
 
         public SubroomRoom ActiveRoom => activeRoom;
         public SubroomTrigger SelectedTrigger => selectedTrigger;
@@ -58,7 +62,7 @@ namespace KoiGame.Subrooms
             for (int i = 0; i < triggers.Count; i++)
             {
                 var trigger = triggers[i];
-                if (trigger != null && (!trigger.IsRandomEntrance || trigger.HasGeneratedDestination) && trigger.SourceRoom == activeRoom && trigger.ContainsPlayer(player))
+                if (HasUsableDestination(trigger) && trigger.SourceRoom == activeRoom && trigger.ContainsPlayer(player))
                 {
                     candidate = trigger;
                     break;
@@ -92,6 +96,7 @@ namespace KoiGame.Subrooms
         private void RegisterRoom(SubroomRoom room)
         {
             if (room == null || room == mainRoom || !rooms.Add(room)) return;
+            room.BecameUnavailable += OnRoomUnavailable;
             room.SetPaused(true);
             room.SetVisuals(false);
         }
@@ -133,7 +138,7 @@ namespace KoiGame.Subrooms
             foreach (var door in chunk.EnumerateDoorways())
                 if (door != null) door.Unbind();
             foreach (var room in chunk.EnumerateRooms())
-                if (room != null) { room.SetPaused(false); rooms.Remove(room); }
+                if (room != null) { room.BecameUnavailable -= OnRoomUnavailable; room.SetPaused(false); rooms.Remove(room); }
             if (chunk.MainWorldPauseGroup != null) chunk.MainWorldPauseGroup.SetPaused(false);
         }
 
@@ -149,12 +154,41 @@ namespace KoiGame.Subrooms
         public void UnregisterTrigger(SubroomTrigger trigger)
         {
             triggers.Remove(trigger);
-            if (selectedTrigger == trigger)
+            if (selectedTrigger == trigger || transferDoor == trigger || transferArrivalDoor == trigger)
             {
                 CancelTransfer();
                 selectedTrigger = null;
                 if (decisionActive) ExitDecision();
             }
+        }
+
+        private static bool HasUsableDestination(SubroomTrigger trigger)
+        {
+            if (trigger == null || !trigger.isActiveAndEnabled ||
+                (trigger.IsRandomEntrance && !trigger.HasGeneratedDestination) ||
+                trigger.DestinationRoom == null || !trigger.DestinationRoom.isActiveAndEnabled ||
+                trigger.DestinationRoom == trigger.SourceRoom || trigger.ArrivalAnchor == null) return false;
+            var arrival = trigger.ArrivalTrigger;
+            return arrival == null || (arrival.isActiveAndEnabled && arrival.GetComponent<Collider2D>().enabled);
+        }
+
+        private void OnRoomUnavailable(SubroomRoom room)
+        {
+            if (!isActiveAndEnabled) return;
+            bool occupied = activeRoom == room;
+            if (!occupied && transferDestination != room &&
+                (selectedTrigger == null || selectedTrigger.DestinationRoom != room)) return;
+            CancelTransfer();
+            room.SetPaused(false);
+            room.SetVisuals(false);
+            if (occupied)
+            {
+                activeRoom = mainRoom;
+                mainRoom?.SetVisuals(true);
+                if (player != null) player.Teleport(mainReturnPosition);
+                RestoreMainCamera();
+            }
+            ExitDecision();
         }
 
         private void CancelTransfer()
@@ -163,6 +197,9 @@ namespace KoiGame.Subrooms
             if (transitionRoutine != null) StopCoroutine(transitionRoutine);
             transitionRoutine = null;
             transitionRunning = false;
+            transferDoor = null;
+            transferArrivalDoor = null;
+            transferDestination = null;
             if (player != null && player.IsTransitionSuspended) player.SetTransitionSuspended(false);
             if (interruptedTransfer && transitionView != null && transitionView.isActiveAndEnabled)
                 transitionView.StartCoroutine(transitionView.FadeTo(0f, 0f));
@@ -191,7 +228,7 @@ namespace KoiGame.Subrooms
         {
             if (player == null || (health != null && !health.IsAlive)) return false;
             if (stageController != null && (stageController.IsTransitioning || stageController.IsCompleted)) return false;
-            return selectedTrigger != null && selectedTrigger.DestinationRoom != null && selectedTrigger.ArrivalAnchor != null && !inputReleaseRequired;
+            return HasUsableDestination(selectedTrigger) && !inputReleaseRequired;
         }
 
         private static bool IsConfirmPressed()
@@ -224,8 +261,20 @@ namespace KoiGame.Subrooms
                 transitionRunning = false;
                 yield break;
             }
+            transferDoor = trigger;
+            transferArrivalDoor = trigger.ArrivalTrigger;
+            transferDestination = destination;
 
             if (transitionView != null) yield return transitionView.FadeTo(1f, fadeDuration);
+            if (!HasUsableDestination(trigger))
+            {
+                CancelTransfer();
+                ExitDecision();
+                yield break;
+            }
+            if (source == mainRoom)
+                mainReturnPosition = trigger.MainReturnAnchor != null ? trigger.MainReturnAnchor.position :
+                    trigger.ArrivalTrigger != null && trigger.ArrivalTrigger.ArrivalAnchor != null ? trigger.ArrivalTrigger.ArrivalAnchor.position : trigger.transform.position;
             player.SetTransitionSuspended(true);
             SetRoomPaused(source, true);
             destination.SetVisuals(true);
@@ -257,6 +306,9 @@ namespace KoiGame.Subrooms
             if (transitionView != null) yield return transitionView.FadeTo(0f, fadeDuration);
             transitionRunning = false;
             transitionRoutine = null;
+            transferDoor = null;
+            transferArrivalDoor = null;
+            transferDestination = null;
         }
 
         private void OnDisable()

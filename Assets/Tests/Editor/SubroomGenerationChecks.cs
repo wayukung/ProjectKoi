@@ -50,12 +50,15 @@ namespace KoiGame.Tests
             var fixtures = new GameObject("__GenerationFixtures"); fixtures.SetActive(false);
             var generated = new GameObject("__GenerationResult"); generated.transform.position = new Vector3(1000f, 0f);
             var generator = generated.AddComponent<WaterfallGenerator>(); generator.GenerateOnStart = false;
+            SubroomCatalogChecks.Set(generator, "autoPositionPlayerAtStart", false);
             var config = ScriptableObject.CreateInstance<StageConfigSO>();
             var catalog = SubroomTestFactory.Catalog(fixtures.transform);
             var start = ScriptableObject.CreateInstance<ChunkDataSO>();
             var middle = ScriptableObject.CreateInstance<ChunkDataSO>();
             var end = ScriptableObject.CreateInstance<ChunkDataSO>();
             var randomState = UnityEngine.Random.state;
+            var scenePlayer = UnityEngine.Object.FindAnyObjectByType<KoiGame.Player.KoiMovement>();
+            var originalPlayerPosition = scenePlayer != null ? scenePlayer.transform.position : Vector3.zero;
             try
             {
                 start.prefab = SubroomTestFactory.Chunk(fixtures.transform, "Start", false);
@@ -96,6 +99,8 @@ namespace KoiGame.Tests
                 SubroomCatalogChecks.Expect(Signature(generator, false) == layout, "room selection changed the waterfall chunk layout");
                 generator.ClearStage();
                 SubroomCatalogChecks.Expect(generator.ActiveChunks.Count == 0, "clear left active chunks");
+                SubroomCatalogChecks.Expect(scenePlayer == null || scenePlayer.transform.position == originalPlayerPosition,
+                    "isolated generator fixture moved the scene player");
                 return "SubroomGenerationChecks: passed (stable selection/order, both generation APIs, RNG isolation, missing catalog/broken second entrance rollback, clear)";
             }
             finally

@@ -1,7 +1,7 @@
 # Random subroom generation by doorway side
 
 Date: 2026-10-19
-Status: Proposed; scope confirmed, awaiting written-spec approval.
+Status: Approved and implemented; verification recorded in the implementation plan.
 
 ## Purpose and scope
 

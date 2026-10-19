@@ -124,7 +124,42 @@ namespace KoiGame.Tests
                                 "removed chunk left freeze or black overlay");
                         }
                     }
-                LastResult = "PASS: 6/6 generated kind/side round trips; physics/camera, stamina actions/landing, combo, freeze, revisit, reactivation, actual fade cancellation";
+                for (int removal = 0; removal < 4; removal++)
+                {
+                    LastResult = "running room removal " + removal;
+                    var asset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Waterfall/Chunk_Subroom_Demo.prefab");
+                    var chunk = UnityEngine.Object.Instantiate(asset, new Vector3(0f, 300f + removal * 15f), Quaternion.identity);
+                    chunks.Add(chunk); chunk.SetActive(false);
+                    Expect(SubroomGenerationPass.TryPopulate(new[] { chunk.GetComponent<LevelChunk>() }, config.subroomCatalog, 2, out string error), error);
+                    var link = chunk.GetComponentInChildren<SubroomChunkBinding>(true).GeneratedLinks[0];
+                    var room = link.Instance.Room; var entry = link.Entrance;
+                    chunk.SetActive(true); player.Teleport(entry.MainReturnAnchor.position); Tick(controller);
+                    if (removal >= 2)
+                    {
+                        yield return Transfer(controller, entry);
+                        player.Teleport(room.CameraCenter.position + Vector3.down); Tick(controller);
+                    }
+                    else
+                    {
+                        var pending = controller.StartCoroutine(Transfer(controller, entry));
+                        SubroomCatalogChecks.Set(controller, "transitionRoutine", pending);
+                        yield return null;
+                    }
+                    if (removal % 2 == 0) room.gameObject.SetActive(false);
+                    else UnityEngine.Object.Destroy(room.gameObject);
+                    yield return new WaitForSecondsRealtime(0.7f); Tick(controller);
+                    Expect(!controller.IsTransitionRunning && controller.ActiveRoom == main && Mathf.Abs(player.transform.position.x) < 10f,
+                        "room-only removal failed to cancel/recover: " + removal);
+                    Expect(!main.PauseGroup.IsPaused && UnityEngine.Object.FindAnyObjectByType<KoiGame.UI.StageTransitionView>().Alpha == 0f,
+                        "room-only removal left freeze/overlay: " + removal);
+                    Expect(!controller.IsDecisionActive, "unavailable room still offered for entry");
+                    var camera = UnityEngine.Object.FindAnyObjectByType<KoiGame.Camera.KoiCameraController>();
+                    Expect(!(bool)typeof(KoiGame.Camera.KoiCameraController).GetField("positionLocked", Private).GetValue(camera) &&
+                           !player.IsTransitionSuspended && !(bool)typeof(SubroomController).GetField("comboProtected", Private).GetValue(controller),
+                        "room-only removal left camera, player, or combo protection locked: " + removal);
+                    chunk.SetActive(false);
+                }
+                LastResult = "PASS: 6/6 generated kind/side round trips; physics/camera, stamina actions/landing, combo, freeze, revisit/reactivation; chunk and room disable/destruction fade/visit recovery";
             }
             finally
             {

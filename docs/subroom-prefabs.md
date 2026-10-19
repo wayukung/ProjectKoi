@@ -26,6 +26,8 @@ Entering any main-world doorway freezes all registered chunk main-world groups p
 
 Each room uses its own explicit `Camera Center` for camera lock and horizontal player bounds. Returning restores the main-world camera and bounds, places the player in the originating doorway, and resumes the main world only after they leave it.
 
+Removing or disabling a room during its entry fade cancels travel. Removing an occupied room returns the player to the saved main-world arrival position and releases camera, input, combo protection, and world pause. Unavailable destinations are excluded from interaction. Catalog validation rejects random return doors and disabled room/return-door components or colliders.
+
 ## Generation
 
 `StageConfig_Stage1.subroomCatalog` references the default catalog. Its middle pool includes Left `ChunkData_Mid_Subroom` and Right `ChunkData_Mid_Subroom_Right`, each with weight 7.5 (combined previous subroom weight 15), middle-slot eligibility, and no consecutive repeats of the same data asset. A doorway-bearing chunk or particular room type is not guaranteed each stage. All six slots of `RunConfig_Default` currently share this stage config.

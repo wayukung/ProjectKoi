@@ -20,6 +20,16 @@ namespace KoiGame.Subrooms
 
         private bool Owns(Component value) => value != null && (value.transform == transform || value.transform.IsChildOf(transform));
 
+        private bool LocallyActive(Transform value)
+        {
+            for (var current = value; current != null; current = current.parent)
+            {
+                if (!current.gameObject.activeSelf) return false;
+                if (current == transform) return true;
+            }
+            return false;
+        }
+
         public bool Validate(out string error)
         {
             error = null;
@@ -27,6 +37,10 @@ namespace KoiGame.Subrooms
                 error = "invalid room kind or side";
             else if (!Owns(room)) error = "missing or external room reference";
             else if (!Owns(returnDoorway) || returnDoorway.SourceRoom != room) error = "missing, external, or incorrectly sourced return doorway";
+            else if (returnDoorway.IsRandomEntrance) error = "return doorway cannot be a random entrance";
+            else if (!room.enabled || !returnDoorway.enabled || !LocallyActive(room.transform) || !LocallyActive(returnDoorway.transform) ||
+                     returnDoorway.GetComponent<BoxCollider2D>() == null || !returnDoorway.GetComponent<BoxCollider2D>().enabled)
+                error = "room and return doorway/collider must be enabled and locally active";
             else if (!Owns(alignmentAnchor)) error = "missing or external alignment anchor";
             else if (!Owns(room.CameraCenter)) error = "missing or external camera center";
             else if (!Owns(room.ArrivalAnchor)) error = "missing or external arrival anchor";

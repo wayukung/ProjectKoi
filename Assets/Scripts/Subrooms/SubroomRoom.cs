@@ -13,6 +13,9 @@ namespace KoiGame.Subrooms
         public SubroomWorldPauseGroup PauseGroup => pauseGroup;
         public Transform CameraCenter => cameraCenter;
         public Transform ArrivalAnchor => arrivalAnchor;
+        public event System.Action<SubroomRoom> BecameUnavailable;
+
+        private void OnDisable() => BecameUnavailable?.Invoke(this);
 
         public void SetVisuals(bool visible)
         {
