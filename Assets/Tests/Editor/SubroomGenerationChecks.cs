@@ -10,6 +10,39 @@ namespace KoiGame.Tests
 {
     public static class SubroomGenerationChecks
     {
+        public static string RunAssets()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<SubroomCatalogSO>("Assets/Data/Subrooms/SubroomCatalog_Default.asset");
+            SubroomCatalogChecks.Expect(catalog != null, "six placeholder room assets/catalog missing");
+            SubroomCatalogChecks.Expect(catalog.Validate(out string error), error);
+            for (int kind = 0; kind < 3; kind++)
+                for (int side = 0; side < 2; side++)
+                {
+                    string path = "Assets/Prefabs/Subrooms/Subroom_" + (SubroomKind)kind + "_" + (SubroomSide)side + ".prefab";
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                    SubroomCatalogChecks.Expect(prefab != null, path + " missing");
+                    var definition = prefab.GetComponent<SubroomPrefabDefinition>();
+                    SubroomCatalogChecks.Expect(definition.Validate(out error) && definition.Kind == (SubroomKind)kind && definition.Side == (SubroomSide)side, error ?? "asset identity mismatch");
+                    float exitX = definition.ReturnDoorway.transform.localPosition.x;
+                    SubroomCatalogChecks.Expect(side == 0 ? exitX > 0f : exitX < 0f, "return doorway is on the wrong room edge");
+                    SubroomCatalogChecks.Expect(definition.Room.VisualRoot.GetComponentsInChildren<Collider2D>(true).Length >= 4, "placeholder floor/boundaries missing");
+                    SubroomCatalogChecks.Expect(definition.Room.VisualRoot.GetComponentInChildren<TextMesh>(true) != null, "placeholder room label missing");
+                }
+            var config = AssetDatabase.LoadAssetAtPath<StageConfigSO>("Assets/Data/Waterfall/StageConfig_Stage1.asset");
+            SubroomCatalogChecks.Expect(config.subroomCatalog == catalog, "actual stage config has no catalog");
+            var sides = new bool[2];
+            foreach (var data in config.middleChunkPool)
+                foreach (var binding in data.prefab.GetComponentsInChildren<SubroomChunkBinding>(true))
+                    foreach (var door in binding.Doorways)
+                        if (door.IsRandomEntrance)
+                        {
+                            sides[(int)door.Side] = true;
+                            SubroomCatalogChecks.Expect(door.RoomSpawnAnchor != null && (door.Side == SubroomSide.Left ? door.RoomSpawnAnchor.localPosition.x < 0f : door.RoomSpawnAnchor.localPosition.x > 0f), "spawn anchor has wrong side");
+                        }
+            SubroomCatalogChecks.Expect(sides[0] && sides[1], "actual generation pool is missing Left or Right entrances");
+            return "SubroomGenerationChecks assets: passed (six room contracts, physical side/exit layout, floors/boundaries/labels, configured catalog and both entrance pools)";
+        }
+
         public static string Run()
         {
             SubroomCatalogChecks.Expect(typeof(SubroomRoom).Assembly.GetType("KoiGame.Subrooms.SubroomGenerationPass") != null,
@@ -91,6 +124,9 @@ namespace KoiGame.Tests
                         var entrance = (SubroomTrigger)raw.GetType().GetProperty("Entrance").GetValue(raw);
                         SubroomCatalogChecks.Expect(definition.Side == entrance.Side && definition.transform.IsChildOf(binding.transform), "wrong side or owner");
                         SubroomCatalogChecks.Expect(Vector3.Distance(definition.AlignmentAnchor.position, entrance.RoomSpawnAnchor.position) < 0.001f, "alignment failed");
+                        if (!Application.isPlaying)
+                            SubroomCatalogChecks.Expect(definition.Room.VisualRoot.GetComponentInChildren<Collider2D>(true).enabled,
+                                "editor generation serialized a paused participant as permanently disabled");
                         if (rooms) result += definition.Kind + "/" + definition.Side + ";";
                     }
                     if (rooms) SubroomCatalogChecks.Expect(count == 2, "two doorway requests did not produce two rooms");
@@ -189,6 +225,8 @@ namespace KoiGame.Tests
             var room = root.AddComponent<SubroomRoom>();
             var pause = root.AddComponent<SubroomWorldPauseGroup>();
             var content = new GameObject("Content"); content.transform.SetParent(root.transform, false);
+            var participant = new GameObject("PauseParticipant", typeof(BoxCollider2D)); participant.transform.SetParent(content.transform, false);
+            SubroomCatalogChecks.Set(pause, "behaviours", new Behaviour[] { participant.GetComponent<BoxCollider2D>() });
             var center = new GameObject("Center").transform; center.SetParent(root.transform, false);
             var exitGo = new GameObject("ReturnDoor", typeof(BoxCollider2D), typeof(SubroomTrigger));
             exitGo.transform.SetParent(root.transform, false);

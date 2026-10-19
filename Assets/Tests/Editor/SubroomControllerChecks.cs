@@ -17,17 +17,23 @@ namespace KoiGame.Tests
             var player = UnityEngine.Object.FindAnyObjectByType<KoiMovement>();
             Expect(controller != null && player != null, "subroom runtime references missing");
             Expect(controller.ActiveRoom != null && controller.ActiveRoom.PauseGroup != null, "main room pause group missing");
-            var door = GameObject.Find("MainDoorway").GetComponent<SubroomTrigger>();
-            door.transform.position = player.transform.position;
-            player.Teleport(door.transform.position);
-            Physics2D.SyncTransforms();
-            typeof(SubroomController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
-            Expect(controller.IsDecisionActive && controller.SelectedTrigger != null, "doorway overlap did not enter decision state");
-            player.Teleport((Vector2)door.transform.position + Vector2.right * 5f);
-            Physics2D.SyncTransforms();
-            typeof(SubroomController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
-            Expect(!controller.IsDecisionActive && controller.SelectedTrigger == null, "leaving doorway did not release decision state");
-            return "SubroomControllerChecks: passed";
+            var door = SubroomSceneChecks.FindMainDoor(controller);
+            var oldDoor = door.transform.position;
+            var oldPlayer = player.transform.position;
+            try
+            {
+                door.transform.position = player.transform.position;
+                player.Teleport(door.transform.position);
+                Physics2D.SyncTransforms();
+                typeof(SubroomController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
+                Expect(controller.IsDecisionActive && controller.SelectedTrigger != null, "doorway overlap did not enter decision state");
+                player.Teleport((Vector2)door.transform.position + Vector2.right * 5f);
+                Physics2D.SyncTransforms();
+                typeof(SubroomController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
+                Expect(!controller.IsDecisionActive && controller.SelectedTrigger == null, "leaving doorway did not release decision state");
+                return "SubroomControllerChecks: passed";
+            }
+            finally { door.transform.position = oldDoor; player.Teleport(oldPlayer); }
         }
     }
 }

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90bfe5551dcf7214faeab3dfc7d0c1ba, type: 3}
+  m_Name: ChunkData_Mid_Subroom_Right
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Waterfall.ChunkDataSO
+  prefab: {fileID: 1256143809229886755, guid: 373e44edb8703d344964f7f8c8ebf0b9, type: 3}
+  chunkType: 1
+  difficulty: 1
+  selectionWeight: 7.5
+  minStageIndex: 1
+  maxStageIndex: 8
+  maxConsecutiveSpawns: 1
+  notes: Right-side doorway selects an independent random room from the stage catalog.

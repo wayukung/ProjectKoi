@@ -17,6 +17,9 @@ namespace KoiGame.Waterfall
         [Tooltip("Standard chunk height in world units.")]
         public float chunkHeight = 15f;
 
+        [Tooltip("Side-specific room prefabs used by random-room doorways in generated chunks.")]
+        public KoiGame.Subrooms.SubroomCatalogSO subroomCatalog;
+
         [Header("Chunk Pools")]
         [Tooltip("Pool of start chunks for Slot 0 (safe player spawn area).")]
         public List<ChunkDataSO> startChunkPool = new();

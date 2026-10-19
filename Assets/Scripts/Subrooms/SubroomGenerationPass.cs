@@ -79,7 +79,10 @@ namespace KoiGame.Subrooms
                     instance.name = prefab.name;
                     instance.transform.position += request.Entrance.RoomSpawnAnchor.position - instance.AlignmentAnchor.position;
                     if (!request.Binding.TryAddGeneratedRoom(request.Entrance, instance, out error)) return false;
-                    instance.Room.SetPaused(true);
+                    // Editor previews serialize scene objects, but pause-group
+                    // snapshots are runtime-only. Preserve authored enabled/body
+                    // states on disk; registration captures them when Play starts.
+                    if (Application.isPlaying) instance.Room.SetPaused(true);
                     instance.Room.SetVisuals(false);
                 }
                 return true;

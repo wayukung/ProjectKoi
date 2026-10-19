@@ -8,14 +8,24 @@ namespace KoiGame.Tests
     {
         private static void Expect(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
 
+        public static SubroomTrigger FindMainDoor(SubroomController controller)
+        {
+            foreach (var binding in UnityEngine.Object.FindObjectsByType<SubroomChunkBinding>(FindObjectsInactive.Exclude))
+                foreach (var door in binding.EnumerateDoorways())
+                    if (door.SourceRoom == controller.ActiveRoom && door.DestinationRoom != controller.ActiveRoom && door.ArrivalTrigger != null)
+                        return door;
+            throw new InvalidOperationException("scene has no generated main-world doorway");
+        }
+
         public static string Run()
         {
             if (!Application.isPlaying) return "Run checks in play mode.";
             var controller = UnityEngine.Object.FindAnyObjectByType<SubroomController>();
             Expect(controller != null, "scene controller missing");
             Expect(controller.ActiveRoom != null, "main room reference missing");
-            var mainDoor = GameObject.Find("MainDoorway").GetComponent<SubroomTrigger>();
-            var subDoor = GameObject.Find("SubroomDoorway").GetComponent<SubroomTrigger>();
+            var mainDoor = FindMainDoor(controller);
+            var subDoor = mainDoor.ArrivalTrigger;
+            Expect(subDoor != null, "generated room return doorway missing");
             Expect(mainDoor.DestinationRoom != null && subDoor.DestinationRoom != null, "paired room reference missing");
             Expect(mainDoor.ArrivalTrigger == subDoor && subDoor.ArrivalTrigger == mainDoor, "paired arrival triggers missing");
             Expect(controller.ActiveRoom.CameraCenter != null, "camera center reference missing");
