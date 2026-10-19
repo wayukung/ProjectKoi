@@ -157,8 +157,16 @@ namespace KoiGame.Subrooms
             source.SetPaused(true);
             destination.SetVisuals(true);
             source.SetVisuals(false);
+            // Restore Rigidbody2D simulation before teleporting. Teleporting
+            // while simulation is disabled lets the body retain its old
+            // internal position and snap back when resumed.
+            player.SetTransitionSuspended(false);
             player.Teleport(arrival.position);
             activeRoom = destination;
+            if (activeRoom == subroom && subroom.CameraCenter != null)
+                player.SetHorizontalBoundsForCameraCenter(subroom.CameraCenter.position.x, UnityEngine.Camera.main);
+            else
+                player.RestoreDefaultHorizontalBounds();
             if (cameraShake != null) cameraShake.ClearShake();
             if (activeRoom == subroom && cameraController != null && subroom.CameraCenter != null)
                 cameraController.LockPositionAt(subroom.CameraCenter.position);
@@ -168,7 +176,6 @@ namespace KoiGame.Subrooms
                 cameraController.SnapToTarget();
             }
 
-            player.SetTransitionSuspended(false);
             destination.SetPaused(true);
             selectedTrigger = trigger.ArrivalTrigger != null ? trigger.ArrivalTrigger : null;
             decisionActive = selectedTrigger != null;
