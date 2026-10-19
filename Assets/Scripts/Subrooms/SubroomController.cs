@@ -19,10 +19,12 @@ namespace KoiGame.Subrooms
         [SerializeField] private StageTransitionView transitionView;
         [SerializeField] private LevelTransitionController stageController;
         [SerializeField] private SubroomRoom mainRoom;
-        [SerializeField] private SubroomRoom subroom;
         [SerializeField] private float fadeDuration = 0.25f;
 
         private readonly List<SubroomTrigger> triggers = new List<SubroomTrigger>();
+        private readonly HashSet<SubroomRoom> rooms = new HashSet<SubroomRoom>();
+        private readonly HashSet<SubroomChunkBinding> chunks = new HashSet<SubroomChunkBinding>();
+        private bool mainWorldPaused;
         private SubroomRoom activeRoom;
         private SubroomTrigger selectedTrigger;
         private bool decisionActive;
@@ -46,7 +48,6 @@ namespace KoiGame.Subrooms
             if (transitionView == null) transitionView = FindAnyObjectByType<StageTransitionView>();
             if (stageController == null) stageController = FindAnyObjectByType<LevelTransitionController>();
             activeRoom = mainRoom;
-            if (subroom != null) subroom.SetVisuals(false);
         }
 
         private void Update()
@@ -57,7 +58,7 @@ namespace KoiGame.Subrooms
             for (int i = 0; i < triggers.Count; i++)
             {
                 var trigger = triggers[i];
-                if (trigger != null && trigger.SourceRoom == activeRoom && trigger.ContainsPlayer(player))
+                if (trigger != null && (!trigger.IsRandomEntrance || trigger.HasGeneratedDestination) && trigger.SourceRoom == activeRoom && trigger.ContainsPlayer(player))
                 {
                     candidate = trigger;
                     break;
@@ -82,7 +83,67 @@ namespace KoiGame.Subrooms
 
         public void RegisterTrigger(SubroomTrigger trigger)
         {
-            if (trigger != null && !triggers.Contains(trigger)) triggers.Add(trigger);
+            if (trigger == null || triggers.Contains(trigger)) return;
+            triggers.Add(trigger);
+            RegisterRoom(trigger.SourceRoom);
+            RegisterRoom(trigger.DestinationRoom);
+        }
+
+        private void RegisterRoom(SubroomRoom room)
+        {
+            if (room == null || room == mainRoom || !rooms.Add(room)) return;
+            room.SetPaused(true);
+            room.SetVisuals(false);
+        }
+
+        public void RegisterChunk(SubroomChunkBinding chunk)
+        {
+            if (chunk == null || !chunks.Add(chunk)) return;
+            foreach (var room in chunk.EnumerateRooms()) RegisterRoom(room);
+            foreach (var door in chunk.EnumerateDoorways())
+                if (door != null) door.Bind(this, mainRoom);
+            if (chunk.MainWorldPauseGroup != null) chunk.MainWorldPauseGroup.SetPaused(mainWorldPaused);
+        }
+
+        public void UnregisterChunk(SubroomChunkBinding chunk)
+        {
+            if (chunk == null || !chunks.Remove(chunk)) return;
+            bool removesActiveRoom = false;
+            foreach (var room in chunk.EnumerateRooms())
+                if (room != null && room == activeRoom) removesActiveRoom = true;
+            bool removesSelectedDoor = false;
+            foreach (var door in chunk.EnumerateDoorways()) if (door != null && door == selectedTrigger) removesSelectedDoor = true;
+            if (removesActiveRoom || removesSelectedDoor)
+            {
+                CancelTransfer();
+                if (removesActiveRoom)
+                {
+                    foreach (var door in chunk.EnumerateDoorways())
+                        if (door != null && door.SourceRoom == mainRoom)
+                        {
+                            if (player != null) player.Teleport(door.transform.position);
+                            break;
+                        }
+                    activeRoom = mainRoom;
+                    mainRoom?.SetVisuals(true);
+                    RestoreMainCamera();
+                }
+                ExitDecision();
+            }
+            foreach (var door in chunk.EnumerateDoorways())
+                if (door != null) door.Unbind();
+            foreach (var room in chunk.EnumerateRooms())
+                if (room != null) { room.SetPaused(false); rooms.Remove(room); }
+            if (chunk.MainWorldPauseGroup != null) chunk.MainWorldPauseGroup.SetPaused(false);
+        }
+
+        private void SetRoomPaused(SubroomRoom room, bool paused)
+        {
+            room?.SetPaused(paused);
+            if (room != mainRoom) return;
+            mainWorldPaused = paused;
+            foreach (var chunk in chunks)
+                if (chunk != null && chunk.MainWorldPauseGroup != null) chunk.MainWorldPauseGroup.SetPaused(paused);
         }
 
         public void UnregisterTrigger(SubroomTrigger trigger)
@@ -90,15 +151,27 @@ namespace KoiGame.Subrooms
             triggers.Remove(trigger);
             if (selectedTrigger == trigger)
             {
+                CancelTransfer();
                 selectedTrigger = null;
                 if (decisionActive) ExitDecision();
             }
         }
 
+        private void CancelTransfer()
+        {
+            bool interruptedTransfer = transitionRunning;
+            if (transitionRoutine != null) StopCoroutine(transitionRoutine);
+            transitionRoutine = null;
+            transitionRunning = false;
+            if (player != null && player.IsTransitionSuspended) player.SetTransitionSuspended(false);
+            if (interruptedTransfer && transitionView != null && transitionView.isActiveAndEnabled)
+                transitionView.StartCoroutine(transitionView.FadeTo(0f, 0f));
+        }
+
         private void EnterDecision()
         {
             decisionActive = true;
-            activeRoom?.SetPaused(true);
+            SetRoomPaused(activeRoom, true);
             SetComboProtection(true);
             // Only suppress the confirmation press when the player entered the
             // doorway while already holding the confirm button. A normal
@@ -110,7 +183,7 @@ namespace KoiGame.Subrooms
         {
             decisionActive = false;
             selectedTrigger = null;
-            activeRoom?.SetPaused(false);
+            SetRoomPaused(activeRoom, false);
             if (activeRoom == mainRoom) SetComboProtection(false);
         }
 
@@ -154,7 +227,7 @@ namespace KoiGame.Subrooms
 
             if (transitionView != null) yield return transitionView.FadeTo(1f, fadeDuration);
             player.SetTransitionSuspended(true);
-            source.SetPaused(true);
+            SetRoomPaused(source, true);
             destination.SetVisuals(true);
             source.SetVisuals(false);
             // Restore Rigidbody2D simulation before teleporting. Teleporting
@@ -163,20 +236,20 @@ namespace KoiGame.Subrooms
             player.SetTransitionSuspended(false);
             player.Teleport(arrival.position);
             activeRoom = destination;
-            if (activeRoom == subroom && subroom.CameraCenter != null)
-                player.SetHorizontalBoundsForCameraCenter(subroom.CameraCenter.position.x, UnityEngine.Camera.main);
+            if (activeRoom != mainRoom && activeRoom.CameraCenter != null)
+                player.SetHorizontalBoundsForCameraCenter(activeRoom.CameraCenter.position.x, UnityEngine.Camera.main);
             else
                 player.RestoreDefaultHorizontalBounds();
             if (cameraShake != null) cameraShake.ClearShake();
-            if (activeRoom == subroom && cameraController != null && subroom.CameraCenter != null)
-                cameraController.LockPositionAt(subroom.CameraCenter.position);
+            if (activeRoom != mainRoom && cameraController != null && activeRoom.CameraCenter != null)
+                cameraController.LockPositionAt(activeRoom.CameraCenter.position);
             else if (cameraController != null)
             {
                 cameraController.UnlockPosition();
                 cameraController.SnapToTarget();
             }
 
-            destination.SetPaused(true);
+            SetRoomPaused(destination, true);
             selectedTrigger = trigger.ArrivalTrigger != null ? trigger.ArrivalTrigger : null;
             decisionActive = selectedTrigger != null;
             SetComboProtection(activeRoom != mainRoom || decisionActive);
@@ -188,12 +261,17 @@ namespace KoiGame.Subrooms
 
         private void OnDisable()
         {
-            if (transitionRoutine != null) StopCoroutine(transitionRoutine);
-            transitionRoutine = null;
-            transitionRunning = false;
-            if (player != null && player.IsTransitionSuspended) player.SetTransitionSuspended(false);
-            activeRoom?.SetPaused(false);
+            CancelTransfer();
+            SetRoomPaused(mainRoom, false);
+            foreach (var room in rooms)
+                if (room != null) room.SetPaused(false);
             SetComboProtection(false);
+            RestoreMainCamera();
+        }
+
+        private void RestoreMainCamera()
+        {
+            if (player != null) player.RestoreDefaultHorizontalBounds();
             if (cameraController != null)
             {
                 cameraController.UnlockPosition();
