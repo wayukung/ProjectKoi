@@ -54,6 +54,12 @@ namespace KoiGame.Subrooms
             activeRoom = mainRoom;
         }
 
+        private void OnEnable()
+        {
+            foreach (var room in rooms)
+                if (room != null) room.BecameUnavailable += OnRoomUnavailable;
+        }
+
         private void Update()
         {
             if (transitionRunning || player == null) return;
@@ -96,7 +102,7 @@ namespace KoiGame.Subrooms
         private void RegisterRoom(SubroomRoom room)
         {
             if (room == null || room == mainRoom || !rooms.Add(room)) return;
-            room.BecameUnavailable += OnRoomUnavailable;
+            if (isActiveAndEnabled) room.BecameUnavailable += OnRoomUnavailable;
             room.SetPaused(true);
             room.SetVisuals(false);
         }
@@ -174,7 +180,8 @@ namespace KoiGame.Subrooms
 
         private void OnRoomUnavailable(SubroomRoom room)
         {
-            if (!isActiveAndEnabled) return;
+            // An event publisher can retain an invocation list captured before teardown.
+            if (this == null || !isActiveAndEnabled) return;
             bool occupied = activeRoom == room;
             if (!occupied && transferDestination != room &&
                 (selectedTrigger == null || selectedTrigger.DestinationRoom != room)) return;
@@ -316,7 +323,11 @@ namespace KoiGame.Subrooms
             CancelTransfer();
             SetRoomPaused(mainRoom, false);
             foreach (var room in rooms)
-                if (room != null) room.SetPaused(false);
+                if (room != null)
+                {
+                    room.BecameUnavailable -= OnRoomUnavailable;
+                    room.SetPaused(false);
+                }
             SetComboProtection(false);
             RestoreMainCamera();
         }
