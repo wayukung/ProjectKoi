@@ -32,6 +32,8 @@ namespace KoiGame.Camera
         private float velocityY;
         private float velocityX;
         private float currentDesiredY;
+        private bool positionLocked;
+        private Vector3 lockedPosition;
 
         private void Start()
         {
@@ -57,6 +59,11 @@ namespace KoiGame.Camera
         private void LateUpdate()
         {
             if (target == null) return;
+            if (positionLocked)
+            {
+                transform.position = lockedPosition;
+                return;
+            }
 
             float targetY = target.position.y + verticalOffset;
             float deltaY = targetY - currentDesiredY;
@@ -99,6 +106,40 @@ namespace KoiGame.Camera
             {
                 currentDesiredY = target.position.y + verticalOffset;
             }
+        }
+
+        public void SnapToTarget()
+        {
+            if (target == null) return;
+            currentDesiredY = target.position.y + verticalOffset;
+            velocityY = 0f;
+            velocityX = 0f;
+            float x = followX ? target.position.x : fixedX;
+            transform.position = new Vector3(x, currentDesiredY, transform.position.z);
+        }
+
+        public void LockPosition()
+        {
+            positionLocked = true;
+            lockedPosition = transform.position;
+            velocityY = 0f;
+            velocityX = 0f;
+        }
+
+        public void LockPositionAt(Vector3 worldPosition)
+        {
+            positionLocked = true;
+            lockedPosition = new Vector3(worldPosition.x, worldPosition.y, transform.position.z);
+            velocityY = 0f;
+            velocityX = 0f;
+            transform.position = lockedPosition;
+        }
+
+        public void UnlockPosition()
+        {
+            positionLocked = false;
+            velocityY = 0f;
+            velocityX = 0f;
         }
     }
 }
