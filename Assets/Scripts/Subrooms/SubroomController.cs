@@ -100,7 +100,10 @@ namespace KoiGame.Subrooms
             decisionActive = true;
             activeRoom?.SetPaused(true);
             SetComboProtection(true);
-            inputReleaseRequired = true;
+            // Only suppress the confirmation press when the player entered the
+            // doorway while already holding the confirm button. A normal
+            // walk-in followed by a fresh E/X press must confirm immediately.
+            inputReleaseRequired = IsConfirmHeld();
         }
 
         private void ExitDecision()
