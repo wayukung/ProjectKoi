@@ -41,14 +41,17 @@ namespace KoiGame.Debugging
             string staminaText = stamina != null
                 ? $"\nStamina: {stamina.CurrentCharges}/{stamina.MaxCharges}"
                 : string.Empty;
-            string text = $"Dart: {state}\nVelocity Y: {movement.Velocity.y:0.00}{staminaText}";
+            var aim = movement.GetComponent<KoiAim2D>();
+            string text = $"Dart: {state} | Leap: {movement.IsLeaping}\n" +
+                $"Aim: {(aim != null ? aim.AimAngle : 90f):0}° | Launch: {Mathf.Atan2(movement.ActionDirection.y, movement.ActionDirection.x) * Mathf.Rad2Deg:0}°\n" +
+                $"Velocity: {movement.Velocity.x:0.00}, {movement.Velocity.y:0.00} | Walk: {movement.CanWalk}{staminaText}";
 
-            Rect background = new Rect(screenOffset.x - 6f, screenOffset.y - 4f, 280f, 78f);
+            Rect background = new Rect(screenOffset.x - 6f, screenOffset.y - 4f, 450f, 104f);
             Color previousColor = GUI.color;
             GUI.color = darting ? new Color(0.1f, 0.75f, 0.2f, 0.85f) : new Color(0.1f, 0.1f, 0.1f, 0.75f);
             GUI.Box(background, GUIContent.none);
             GUI.color = previousColor;
-            GUI.Label(new Rect(screenOffset.x, screenOffset.y, 270f, 70f), text, labelStyle);
+            GUI.Label(new Rect(screenOffset.x, screenOffset.y, 440f, 100f), text, labelStyle);
         }
     }
 }

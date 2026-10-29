@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using KoiGame.Core;
+using KoiGame.Player.DartStyles;
 
 namespace KoiGame.Player
 {
@@ -28,6 +30,8 @@ namespace KoiGame.Player
         [SerializeField] private float groundSteerMult = 1f;
 
         [Header("Dart Impulse")]
+        [SerializeField] private DartStyleConfig activeDartStyle;
+        private DartStyleConfig startingDartStyle;
         [Tooltip("Initial upward impulse speed when dart is pressed")]
         [SerializeField] private float dartBoostPower = 16f;
         [Tooltip("Minimum upward velocity guaranteed even on ultra-short button taps")]
@@ -61,6 +65,8 @@ namespace KoiGame.Player
         [Header("Hurt State Config")]
         [Tooltip("Duration player remains in hurt state (kicked out of waterfall) in seconds")]
         [SerializeField] private float hurtDuration = 1.5f;
+        [Tooltip("Duration damage immunity lasts after a hit, independently of the hurt state")]
+        [SerializeField] private float hurtInvincibilityDuration = 1.8f;
         [Tooltip("Amplitude multiplier for visual scale expansion on KoiBody during hurt state")]
         [SerializeField] private float hurtScaleAmplitude = 0.4f;
         [Tooltip("Time spent scaling up quickly before scaling down during hurt state (seconds)")]
@@ -182,6 +188,7 @@ namespace KoiGame.Player
         private Rigidbody2D rb;
         private KoiStamina stamina;
         private Collider2D playerCollider;
+        private bool playerColliderEnabledOnAwake = true;
         private Vector2 velocity;
         private float dartHoldTimer;
         private float dartCooldownTimer;
@@ -214,13 +221,20 @@ namespace KoiGame.Player
         private float actionSpeed;
         private Vector2 actionPhysicsVelocity;
         private bool isPhaseRecovery;
+        private bool isLeapContactGrace;
         private float phaseRecoveryTimer;
         private Vector2 lastSafePosition;
         private bool hasSafePosition;
         private bool dartEndsNextStep;
+        private float dartWindupTimer;
+        private bool isDartWindup;
+        private float dartLaunchStunTimer;
         private Vector2 bumpDirection = Vector2.down;
         private bool pendingActionImpact;
         private bool transitionSuspended;
+        private bool deathSequenceActive;
+        private DamageInfo lastDamageInfo;
+        private bool damageSkippedForHyperArmor;
         private bool requireActionRelease;
         private bool restoreSimulationState = true;
         private Vector2 pendingImpactNormal;
@@ -234,6 +248,18 @@ namespace KoiGame.Player
         public float FacingDir => facingDir;
         public bool IsFacingLeft => facingDir < 0f;
         public bool IsDarting => isDarting;
+        public bool IsDartWindup => isDartWindup;
+        public float DartWindupProgress
+        {
+            get
+            {
+                float duration = activeDartStyle != null && activeDartStyle.Rule != null
+                    ? activeDartStyle.Rule.WindupDuration
+                    : 0f;
+                return duration > 0f ? Mathf.Clamp01(1f - dartWindupTimer / duration) : 0f;
+            }
+        }
+        public DartStyleConfig ActiveDartStyle => activeDartStyle;
         public bool IsLeaping => isLeaping;
         public bool IsHurt => isHurt;
         public bool IsStunned => isStunned;
@@ -242,13 +268,17 @@ namespace KoiGame.Player
         public bool IsCoyoteValid => coyoteTimeCounter > 0f;
         public bool IsBumping => isBumping;
         public bool IsPhasing => isLeaping || isPhaseRecovery;
+        /// <summary>True after an upward Leap ends, until the Koi reaches the apex of its arc.</summary>
+        public bool IsLeapContactGrace => isLeapContactGrace;
         public Vector2 ActionDirection => actionDirection;
-        public bool CanWalk => isGrounded && !isDarting && !isLeaping && !isPhaseRecovery && !isHurt && !isStunned && !isBumping && !transitionSuspended;
+        public bool CanWalk => isGrounded && !isDarting && !isLeaping && !isPhaseRecovery && !isHurt && !isStunned && !isBumping && !transitionSuspended && !deathSequenceActive;
         public bool IsTransitionSuspended => transitionSuspended;
+        public float HurtInvincibilityDuration => hurtInvincibilityDuration;
 
         // --- ACTION & STATE SIGNALS ---
         public event Action OnLanded;
         public event Action OnDartStarted;
+        public event Action OnDartExplosion;
         public event Action OnLeapStarted;
         public event Action OnHurtStarted;
         public event Action OnStomped;
@@ -293,7 +323,12 @@ namespace KoiGame.Player
             if (health != null)
             {
                 health.OnDamageTaken += HandleDamageTaken;
+                health.OnDeath += HandleDeath;
             }
+
+            if (stamina == null) stamina = GetComponent<KoiStamina>();
+            if (stamina != null)
+                stamina.OnEmptyFallRecovered += HandleEmptyFallRecovered;
         }
 
         private void OnDisable()
@@ -301,12 +336,46 @@ namespace KoiGame.Player
             if (health != null)
             {
                 health.OnDamageTaken -= HandleDamageTaken;
+                health.OnDeath -= HandleDeath;
             }
+            if (stamina != null)
+                stamina.OnEmptyFallRecovered -= HandleEmptyFallRecovered;
+        }
+
+        private void HandleEmptyFallRecovered()
+        {
+            if (stamina != null)
+                PlaySfx(stamina.RecoverySfx, stamina.RecoverySfxPitch, stamina.RecoverySfxVolume);
         }
 
         private void HandleDamageTaken(DamageInfo info)
         {
+            lastDamageInfo = info;
+            if (isDartWindup && activeDartStyle != null && activeDartStyle.Rule != null && activeDartStyle.Rule.HasHyperArmorDuringWindup)
+            {
+                damageSkippedForHyperArmor = true;
+                return;
+            }
+            damageSkippedForHyperArmor = false;
             ExecuteHurt(info);
+        }
+
+        private void HandleDeath()
+        {
+            if (damageSkippedForHyperArmor)
+                ExecuteHurt(lastDamageInfo);
+
+            deathSequenceActive = true;
+            isDartWindup = false;
+            dartWindupTimer = 0f;
+            dartBufferCounter = 0f;
+            leapBufferCounter = 0f;
+            dartHeld = false;
+            dartReleased = false;
+            inputX = 0f;
+            velocity.x = 0f;
+            if (playerCollider != null)
+                playerCollider.enabled = false;
         }
 
         private void ExecuteHurt(DamageInfo info)
@@ -314,6 +383,9 @@ namespace KoiGame.Player
             pendingActionImpact = false;
             dartEndsNextStep = false;
             isDarting = false;
+            isDartWindup = false;
+            dartWindupTimer = 0f;
+            dartLaunchStunTimer = 0f;
             if (IsPhasing)
             {
                 EndLeap();
@@ -370,8 +442,12 @@ namespace KoiGame.Player
             rb = GetComponent<Rigidbody2D>();
             aim = GetComponent<KoiAim2D>();
             stamina = GetComponent<KoiStamina>();
+            startingDartStyle = activeDartStyle;
             playerCollider = GetComponent<Collider2D>();
+            playerColliderEnabledOnAwake = playerCollider == null || playerCollider.enabled;
             health = GetComponent<KoiHealth>();
+            if (stamina != null && activeDartStyle != null)
+                stamina.InitializeCapacity(activeDartStyle.EffectiveCapacity);
             lastSafePosition = rb.position;
 
             int solidObstacleMask = LayerMask.GetMask("SolidObstacle", "Obstacle");
@@ -456,6 +532,20 @@ namespace KoiGame.Player
             }
         }
 
+        public bool ApplyDartStyle(DartStyleConfig style)
+        {
+            if (style == null || deathSequenceActive) return false;
+            activeDartStyle = style;
+            stamina?.SetStyleCapacity(style.EffectiveCapacity);
+            return true;
+        }
+
+        public void ResetRunDartUpgrades()
+        {
+            activeDartStyle = startingDartStyle;
+            stamina?.ResetRunCapacityBonus();
+        }
+
         private void Start()
         {
             if (clampHorizontalPosition && autoCalculateFromCamera && global::UnityEngine.Camera.main != null)
@@ -494,7 +584,7 @@ namespace KoiGame.Player
 
         private void Update()
         {
-            if (transitionSuspended)
+            if (transitionSuspended || deathSequenceActive)
             {
                 inputX = 0f;
                 dartHeld = false;
@@ -605,6 +695,22 @@ namespace KoiGame.Player
                 isDarting = false;
             }
 
+            if (isDartWindup)
+            {
+                isGrounded = false;
+                wasGrounded = false;
+                dartWindupTimer -= dt;
+                actionDirection = aim != null ? aim.AimDirection : actionDirection;
+                if (Mathf.Abs(actionDirection.x) > 0.01f) facingDir = Mathf.Sign(actionDirection.x);
+                velocity = Vector2.zero;
+                if (dartWindupTimer > 0f)
+                {
+                    rb.linearVelocity = Vector2.zero;
+                    return;
+                }
+                LaunchDart();
+            }
+
             if (pendingActionImpact)
             {
                 pendingActionImpact = false;
@@ -621,7 +727,7 @@ namespace KoiGame.Player
             Vector2 groundCheckPos = (Vector2)transform.position + groundCheckOffset;
             
             // Suppress ground check when actively leaping or hurt fling upwards
-            if (isDarting || IsPhasing || (isHurt && velocity.y > 0.05f))
+            if (deathSequenceActive || isDarting || IsPhasing || (isHurt && velocity.y > 0.05f))
             {
                 isGrounded = false;
             }
@@ -658,7 +764,7 @@ namespace KoiGame.Player
                     velocity = bumpDirection * pendingRecoil;
                 }
             }
-            else if (enableBumping && velocity.y > 0f && !isDarting && !IsPhasing && !isHurt)
+            else if (!deathSequenceActive && enableBumping && velocity.y > 0f && !isDarting && !IsPhasing && !isHurt)
             {
                 Vector2 ceilingCheckPos = (Vector2)transform.position + ceilingCheckOffset;
                 Collider2D hitCol = Physics2D.OverlapBox(ceilingCheckPos, ceilingCheckSize, 0f, groundLayer);
@@ -716,13 +822,23 @@ namespace KoiGame.Player
                 dartCooldownTimer -= dt;
             }
 
+            if (dartLaunchStunTimer <= 0f) isStunned = false;
             if (leapCooldownTimer > 0)
             {
                 leapCooldownTimer -= dt;
             }
 
             // --- 1. BUFFERED DART & LEAP TRIGGER ---
-            if (dartBufferCounter > 0 && dartCooldownTimer <= 0 && !IsPhasing && !isHurt)
+            bool actionLockedByDartStun = dartLaunchStunTimer > 0f;
+            if (actionLockedByDartStun)
+            {
+                dartLaunchStunTimer = Mathf.Max(0f, dartLaunchStunTimer - dt);
+                isStunned = dartLaunchStunTimer > 0f;
+                dartBufferCounter = 0f;
+                leapBufferCounter = 0f;
+            }
+
+            if (!deathSequenceActive && !actionLockedByDartStun && !isDartWindup && dartBufferCounter > 0 && dartCooldownTimer <= 0 && !IsPhasing && !isHurt)
             {
                 if (stamina == null || stamina.CanDart)
                 {
@@ -730,7 +846,7 @@ namespace KoiGame.Player
                     dartBufferCounter = 0f; // Consume buffer
                 }
             }
-            else if (leapBufferCounter > 0 && leapCooldownTimer <= 0 && !IsPhasing && !isHurt)
+            else if (!deathSequenceActive && !actionLockedByDartStun && leapBufferCounter > 0 && leapCooldownTimer <= 0 && !IsPhasing && !isHurt)
             {
                 if (stamina == null || stamina.CanLeap)
                 {
@@ -745,7 +861,10 @@ namespace KoiGame.Player
             // clearing IsDarting before enemy trigger callbacks are evaluated.
             if (isDarting && !dartStartedThisFixedUpdate)
             {
-                if (dartHeld && dartHoldTimer > 0 && actionSpeed > 0)
+                bool allowsHold = activeDartStyle == null || activeDartStyle.Rule == null || activeDartStyle.Rule.AllowsHold;
+                bool automaticHold = activeDartStyle != null && activeDartStyle.Rule != null && activeDartStyle.Rule.UsesAutomaticHoldProfile;
+                bool sustainDart = allowsHold ? dartHeld : automaticHold;
+                if (sustainDart && dartHoldTimer > 0 && actionSpeed > 0)
                 {
                     dartHoldTimer -= dt;
                     actionSpeed = Mathf.Max(0f, actionSpeed + (dartHoldForce - dartProfileDeceleration) * dt);
@@ -754,7 +873,7 @@ namespace KoiGame.Player
                 else
                 {
                     // Released early while still moving up -> apply one-time cutoff down to minDartSpeed
-                    if (dartReleased && actionSpeed > minDartSpeed)
+                    if (allowsHold && dartReleased && actionSpeed > minDartSpeed)
                     {
                         actionSpeed = Mathf.Max(minDartSpeed, actionSpeed * earlyReleaseCutoff);
                     }
@@ -763,7 +882,7 @@ namespace KoiGame.Player
                     // exit speed as the legacy post-release step without gravity.
                     actionSpeed = Mathf.Max(0f, actionSpeed - dartProfileDeceleration * dt);
                     velocity = actionDirection * actionSpeed;
-                    dartEndsNextStep = true;
+                    dartEndsNextStep = allowsHold || actionSpeed <= 0f;
                     dartHoldTimer = 0f;
                 }
             }
@@ -793,7 +912,7 @@ namespace KoiGame.Player
                     }
                     else
                     {
-                        EndLeap();
+                        EndLeap(true);
                     }
                 }
             }
@@ -860,7 +979,20 @@ namespace KoiGame.Player
                 }
             }
 
+            // Keep enemy contact harmless while retained upward Leap momentum carries
+            // the Koi through an enemy. Normal stomp/damage resolution resumes at the apex.
+            if (isLeapContactGrace && velocity.y <= 0f)
+            {
+                isLeapContactGrace = false;
+            }
+
             // --- 5. RESPONSIVE HORIZONTAL STEERING ---
+            if (isDartWindup)
+            {
+                velocity = Vector2.zero;
+                actionPhysicsVelocity = Vector2.zero;
+            }
+
             if (isDarting || isLeaping)
             {
                 // The locked action owns the complete velocity vector.
@@ -910,22 +1042,42 @@ namespace KoiGame.Player
         {
             if (isLeaping || isHurt) return; // Cannot dart while in leaping or hurt state
 
-            if (stamina != null && !stamina.TryConsumeDart())
+            var rule = activeDartStyle != null ? activeDartStyle.Rule : null;
+            if (rule != null && rule.RequiresWindup)
             {
-                return; // Insufficient stamina to dart
+                if (stamina != null && !stamina.TryConsumeDart()) return;
+                isDartWindup = true;
+                dartWindupTimer = rule.WindupDuration;
+                dartCooldownTimer = dartCooldown;
+                isGrounded = false;
+                wasGrounded = false;
+                velocity = Vector2.zero;
+                return;
             }
 
+            if (stamina != null && !stamina.TryConsumeDart()) return;
+
+            LaunchDart();
+        }
+
+        private void LaunchDart()
+        {
+            isDartWindup = false;
             EndLeap();
             dartEndsNextStep = false;
             isBumping = false;
 
             actionDirection = aim != null ? aim.AimDirection : Vector2.up;
-            actionSpeed = Mathf.Max(0f, dartBoostPower - dartProfileDeceleration * Time.fixedDeltaTime);
+            var rule = activeDartStyle != null ? activeDartStyle.Rule : null;
+            float launchPower = rule != null ? rule.GetLaunchPower(dartBoostPower) : dartBoostPower;
+            actionSpeed = Mathf.Max(0f, launchPower - dartProfileDeceleration * Time.fixedDeltaTime);
             velocity = actionDirection * actionSpeed;
             isDarting = true;
             dartStartedThisFixedUpdate = true;
-            dartHoldTimer = maxDartHoldTime;
+            dartHoldTimer = rule == null || rule.AllowsHold || rule.UsesAutomaticHoldProfile ? maxDartHoldTime : 0f;
             dartCooldownTimer = dartCooldown;
+
+            rule?.OnDartStarted(this, rb.position);
 
             PlaySfx(dartSfx, dartSfxPitch, dartSfxVolume);
             OnDartStarted?.Invoke();
@@ -943,6 +1095,7 @@ namespace KoiGame.Player
             isDarting = false;
             isBumping = false;
             dartEndsNextStep = false;
+            isLeapContactGrace = false;
             if (!OverlapsTerrain(groundLayer | solidLayers))
             {
                 lastSafePosition = rb.position;
@@ -956,6 +1109,7 @@ namespace KoiGame.Player
 
             if (playerCollider != null)
             {
+                playerCollider.enabled = playerColliderEnabledOnAwake;
                 playerCollider.isTrigger = false;
                 if (solidLayers.value != 0)
                 {
@@ -1011,6 +1165,19 @@ namespace KoiGame.Player
                 }
             }
             if (isDarting) ResolveDartContacts(direction, allowed);
+            var rule = activeDartStyle != null ? activeDartStyle.Rule : null;
+            int borderLayer = LayerMask.NameToLayer("Border");
+            if (isDarting && hitLayer == borderLayer && borderLayer >= 0 && Mathf.Abs(hitNormal.x) > 0.1f && rule != null && rule.OnWallContact(this, direction) == DartContactResponse.Reflect)
+            {
+                actionDirection = Vector2.Reflect(direction, hitNormal).normalized;
+                actionSpeed = Mathf.Max(0f, dartBoostPower - dartProfileDeceleration * Time.fixedDeltaTime);
+                velocity = actionDirection * actionSpeed;
+                actionPhysicsVelocity = velocity;
+                dartEndsNextStep = false;
+                rule.OnWallBounced(this, rb.position);
+                pendingActionImpact = false;
+                return;
+            }
             if (enableBumping && hitNormal != Vector2.zero)
             {
                 // Cancel on the following step: this step's combat state remains
@@ -1039,7 +1206,54 @@ namespace KoiGame.Player
             if (contact == null) return;
             var enemy = contact.GetComponentInParent<KoiGame.Predators.EnemyBase>();
             if (enemy != null && enemy.CanBeDarted)
+            {
+                var rule = activeDartStyle != null ? activeDartStyle.Rule : null;
+                if (rule != null) rule.OnEnemyContact(this, enemy);
                 enemy.TryResolvePlayerContact(this, playerCollider);
+            }
+        }
+
+        public void ApplyDartLaunchStun(float duration)
+        {
+            dartLaunchStunTimer = Mathf.Max(dartLaunchStunTimer, duration);
+            isStunned = dartLaunchStunTimer > 0f;
+        }
+
+        public void RestartDartAtRicochet()
+        {
+            actionSpeed = Mathf.Max(0f, dartBoostPower - dartProfileDeceleration * Time.fixedDeltaTime);
+            velocity = actionDirection * actionSpeed;
+            actionPhysicsVelocity = velocity;
+            dartEndsNextStep = false;
+        }
+
+        public void ResolveDartBurst(Vector2 origin, float radius)
+        {
+            if (radius <= 0f) return;
+
+            OnDartExplosion?.Invoke();
+            DartExplosionVisual.Spawn(origin, radius);
+            PlaySfx(stompSfx, stompSfxPitch, stompSfxVolume);
+
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(LayerMask.GetMask("Enemy"));
+            filter.useTriggers = true;
+            int count = Physics2D.OverlapCircle(origin, radius, filter, actionOverlaps);
+            var damagedEnemies = new HashSet<KoiGame.Predators.EnemyBase>();
+            int damage = activeDartStyle != null ? activeDartStyle.BlastDamage : 1;
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D contact = actionOverlaps[i];
+                if (contact == null) continue;
+
+                var enemy = contact.GetComponentInParent<KoiGame.Predators.EnemyBase>();
+                if (enemy == null || !damagedEnemies.Add(enemy)) continue;
+
+                bool wasAlive = !enemy.IsDeadForMovementCheck;
+                enemy.TakeDamage(damage);
+                if (wasAlive && enemy.IsDeadForMovementCheck)
+                    NotifyAttackHit();
+            }
         }
 
         private void BeginDirectionalBump(Vector2 normal, int layer)
@@ -1072,14 +1286,14 @@ namespace KoiGame.Player
         private void UpdatePhaseRecovery(float dt)
         {
             if (!isPhaseRecovery) return;
-            if (!IsOverlappingPhaseThroughTerrain()) { EndLeap(); return; }
+            if (!IsOverlappingPhaseThroughTerrain()) { EndLeap(true); return; }
             phaseRecoveryTimer -= dt;
             if (phaseRecoveryTimer <= 0f)
             {
                 if (TryRecoverPhasePosition())
                 {
                     velocity = Vector2.zero;
-                    EndLeap();
+                    EndLeap(true);
                 }
                 else
                 {
@@ -1159,11 +1373,13 @@ namespace KoiGame.Player
             return false;
         }
 
-        private void EndLeap()
+        private void EndLeap(bool grantContactGrace = false)
         {
+            bool leapWasActive = isLeaping || isPhaseRecovery;
             isLeaping = false;
             isPhaseRecovery = false;
             isBumping = false;
+            isLeapContactGrace = grantContactGrace && leapWasActive && velocity.y > 0f;
             if (koiBody != null)
             {
                 koiBody.localScale = baseKoiBodyScale;
@@ -1232,6 +1448,9 @@ namespace KoiGame.Player
 
         public void ResetForStage(Vector2 position)
         {
+            deathSequenceActive = false;
+            damageSkippedForHyperArmor = false;
+            lastDamageInfo = default;
             pendingActionImpact = false;
             dartEndsNextStep = false;
             isDarting = false;
@@ -1253,6 +1472,7 @@ namespace KoiGame.Player
             if (koiBody != null) koiBody.localScale = baseKoiBodyScale;
             if (playerCollider != null)
             {
+                playerCollider.enabled = playerColliderEnabledOnAwake;
                 playerCollider.isTrigger = false;
                 playerCollider.excludeLayers = 0;
             }

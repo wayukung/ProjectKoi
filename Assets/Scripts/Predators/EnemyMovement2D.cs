@@ -19,17 +19,12 @@ namespace KoiGame.Predators
         private Collider2D movementCollider;
         private ContactFilter2D blockingFilter;
         private RaycastHit2D[] castResults;
-        private EnemyBase enemy;
-        private Collider2D hurtbox;
-        private KoiMovement playerTarget;
 
         public LayerMask BlockingLayers => blockingLayers;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
-            enemy = GetComponent<EnemyBase>();
-            hurtbox = GetComponent<Collider2D>();
             castResults = new RaycastHit2D[Mathf.Max(1, castBufferSize)];
 
             if (blockingLayers.value == 0)
@@ -59,34 +54,6 @@ namespace KoiGame.Predators
             movementCollider.includeLayers = 0;
             movementCollider.excludeLayers = ~blockingLayers;
             IgnorePlayerContacts();
-        }
-
-        private void FixedUpdate()
-        {
-            if (enemy == null || enemy.KillMethod != EnemyKillMethod.Dart || enemy.IsDeadForMovementCheck)
-            {
-                return;
-            }
-
-            if (playerTarget == null)
-            {
-                playerTarget = FindAnyObjectByType<KoiMovement>();
-            }
-
-            if (playerTarget == null || !playerTarget.IsDarting || hurtbox == null)
-            {
-                return;
-            }
-
-            Collider2D playerCollider = playerTarget.GetComponent<Collider2D>();
-            if (playerCollider == null) return;
-
-            Bounds predictedPlayerBounds = playerCollider.bounds;
-            predictedPlayerBounds.center += (Vector3)(playerTarget.Velocity * Time.fixedDeltaTime);
-            if (hurtbox.bounds.Intersects(playerCollider.bounds) || hurtbox.bounds.Intersects(predictedPlayerBounds))
-            {
-                enemy.TryResolvePlayerContact(playerTarget, playerCollider);
-            }
         }
 
         private Collider2D CreateMovementCollider(Collider2D hurtbox)

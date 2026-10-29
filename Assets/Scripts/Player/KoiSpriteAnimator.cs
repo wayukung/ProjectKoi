@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace KoiGame.Player
@@ -50,6 +51,20 @@ namespace KoiGame.Player
         [SerializeField] private float hitFlashDuration = 0.15f;
         [Tooltip("Interval rate for invincibility frame alpha blinking")]
         [SerializeField] private float blinkInterval = 0.1f;
+        [SerializeField] private Color staminaRecoveryFlashColor = Color.white;
+        [SerializeField, Min(0f)] private float staminaRecoveryFlashDuration = 0.12f;
+        [SerializeField, Min(0.1f)] private float staminaRecoveryFlashSize = 2f;
+        [SerializeField, Range(0f, 1f)] private float staminaRecoveryFlashAlpha = 0.85f;
+
+        [Header("Dart Movement Feedback")]
+        [SerializeField] private bool enableDartAfterimages = true;
+        [SerializeField, Min(0.01f)] private float dartAfterimageInterval = 0.035f;
+        [SerializeField, Min(0.01f)] private float dartAfterimageDuration = 0.14f;
+        [SerializeField] private Color dartAfterimageColor = new Color(1f, 1f, 1f, 0.32f);
+        [SerializeField] private bool enableDartGlow = true;
+        [SerializeField, Min(0.1f)] private float dartGlowSize = 1.5f;
+        [SerializeField, Range(0f, 1f)] private float dartGlowAlpha = 0.42f;
+        [SerializeField, Min(0f)] private float dartGlowFadeSpeed = 14f;
 
         [Header("Layer Sorting Settings")]
         [Tooltip("Default sorting order for airborne/swimming state")]
@@ -92,6 +107,9 @@ namespace KoiGame.Player
         [SerializeField] private StretchSettings hurtStretch = new StretchSettings(new Vector2(1.35f, 1.35f), 0.35f);
         [Tooltip("Stretch applied during leap")]
         [SerializeField] private StretchSettings leapStretch = new StretchSettings(new Vector2(0.82f, 1.35f), 0.35f);
+        [Header("Charged Dart Windup Stretch")]
+        [SerializeField] private Vector2 chargedWindupScale = new Vector2(1.3f, 0.78f);
+        [SerializeField] private AnimationCurve chargedWindupCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f, 1f));
 
         public bool EnableStretch
         {
@@ -110,6 +128,7 @@ namespace KoiGame.Player
         private SpriteRenderer parentSpriteRenderer;
         private KoiMovement movement;
         private KoiHealth health;
+        private KoiStamina stamina;
         private float frameTimer;
         private int currentFrameIndex;
         private int currentLeapFrameIndex;
@@ -121,8 +140,16 @@ namespace KoiGame.Player
 
         // Visual damage feedback timers
         private float hitFlashTimer;
+        private float staminaRecoveryFlashTimer;
         private bool isInvincibleBlinking;
         private float blinkTimer;
+        private float nextDartAfterimageTime;
+        private GameObject dartGlowObject;
+        private SpriteRenderer dartGlowRenderer;
+        private float currentDartGlowAlpha;
+        private GameObject staminaRecoveryFlashObject;
+        private Coroutine staminaRecoveryFlashCoroutine;
+        private static Sprite dartGlowSprite;
 
         // Decoupled rotation variables
         private float currentSteerTilt;
@@ -132,6 +159,7 @@ namespace KoiGame.Player
         private bool wasHurt;
         private bool wasGrounded;
         private bool wasDarting;
+        private bool transitionAscentVisual;
 
         // Decoupled squash & stretch state
         [Header("Scale & Transform")]
@@ -166,12 +194,18 @@ namespace KoiGame.Player
             SubscribeMovementEvents();
 
             if (health == null) health = GetComponentInParent<KoiHealth>();
+            if (stamina == null) stamina = GetComponentInParent<KoiStamina>();
             if (health != null)
             {
                 health.OnDamageTaken -= HandleDamageTaken;
                 health.OnDamageTaken += HandleDamageTaken;
                 health.OnInvincibilityStateChanged -= HandleInvincibilityChanged;
                 health.OnInvincibilityStateChanged += HandleInvincibilityChanged;
+            }
+            if (stamina != null)
+            {
+                stamina.OnEmptyFallRecovered -= HandleEmptyFallRecovered;
+                stamina.OnEmptyFallRecovered += HandleEmptyFallRecovered;
             }
         }
 
@@ -184,7 +218,11 @@ namespace KoiGame.Player
                 health.OnDamageTaken -= HandleDamageTaken;
                 health.OnInvincibilityStateChanged -= HandleInvincibilityChanged;
             }
+            if (stamina != null)
+                stamina.OnEmptyFallRecovered -= HandleEmptyFallRecovered;
 
+            DestroyDartGlow();
+            StopStaminaRecoveryFlash();
             ResetStretch();
         }
 
@@ -246,6 +284,12 @@ namespace KoiGame.Player
         {
             hitFlashTimer = hitFlashDuration;
             // Hurt stretch disabled per user preference
+        }
+
+        private void HandleEmptyFallRecovered()
+        {
+            staminaRecoveryFlashTimer = staminaRecoveryFlashDuration;
+            PlayStaminaRecoveryFlash();
         }
 
         private void HandleInvincibilityChanged(bool isInvincible)
@@ -352,8 +396,16 @@ namespace KoiGame.Player
                 movement = GetComponentInParent<KoiMovement>();
             }
 
+            if (stamina == null)
+                stamina = GetComponentInParent<KoiStamina>();
+
             // --- 0. DAMAGE VISUAL TINT & BLINKING ---
-            if (hitFlashTimer > 0f)
+            if (staminaRecoveryFlashTimer > 0f)
+            {
+                staminaRecoveryFlashTimer -= Time.deltaTime;
+                spriteRenderer.color = staminaRecoveryFlashColor;
+            }
+            else if (hitFlashTimer > 0f)
             {
                 hitFlashTimer -= Time.deltaTime;
                 spriteRenderer.color = hitFlashColor;
@@ -378,8 +430,10 @@ namespace KoiGame.Player
             bool isDarting = movement != null && movement.IsDarting;
             bool isLeaping = movement != null && movement.IsLeaping;
             bool isHurt = movement != null && movement.IsHurt;
-            bool isStunned = movement != null && movement.IsStunned;
-            bool isSpinningState = isLeaping || (isHurt && !isStunned);
+            // Launch stun locks input, but should not replace the active Dart animation.
+            // Hurt animation also takes priority over the remaining launch-stun state.
+            bool isStunned = movement != null && movement.IsStunned && !isDarting && !isHurt;
+            bool isSpinningState = isLeaping || isHurt;
             bool isMovingUp = vel.y > 0.05f;
             bool isSteering = Mathf.Abs(vel.x) > 0.05f;
 
@@ -399,6 +453,7 @@ namespace KoiGame.Player
             {
                 parentSpriteRenderer.sortingOrder = targetSortingOrder;
             }
+            UpdateDartMovementFeedback(isDarting);
 
             if (isGrounded)
             {
@@ -556,7 +611,7 @@ namespace KoiGame.Player
                 currentCrawlFrameIndex = 0;
                 crawlFrameTimer = 0f;
 
-                bool shouldAnimate = isDarting || isMovingUp || isSteering;
+                bool shouldAnimate = isDarting || isMovingUp || isSteering || transitionAscentVisual;
 
                 if (shouldAnimate)
                 {
@@ -631,8 +686,34 @@ namespace KoiGame.Player
                 transform.localRotation = Quaternion.Euler(0f, 0f, totalRotationZ);
             }
 
+            if ((isDarting || isLeaping) && movement != null)
+            {
+                Vector2 launch = movement.ActionDirection;
+                float aimRotation = Mathf.Atan2(launch.y, launch.x) * Mathf.Rad2Deg - 90f;
+                float spin = isLeaping ? leapSpriteAngleOffset + currentLeapTwist : 0f;
+                transform.localRotation = Quaternion.Euler(0f, 0f, aimRotation + spin);
+                spriteRenderer.flipX = false;
+                spriteRenderer.flipY = false;
+            }
+
+            if (transitionAscentVisual)
+            {
+                transform.localRotation = Quaternion.identity;
+                spriteRenderer.flipY = false;
+            }
+
             // --- 7. DECOUPLED SQUASH & STRETCH ANIMATION ---
             UpdateStretch();
+        }
+
+        public void SetTransitionAscentVisual(bool active)
+        {
+            transitionAscentVisual = active;
+            if (active)
+            {
+                transform.localRotation = Quaternion.identity;
+                if (spriteRenderer != null) spriteRenderer.flipY = false;
+            }
         }
 
         #region Decoupled Squash & Stretch API
@@ -754,10 +835,19 @@ namespace KoiGame.Player
         {
             EnsureBaseScale();
 
-            if (!enableStretch || !isStretchActive)
+            if (!enableStretch) return;
+
+            if (movement != null && movement.IsDartWindup)
             {
+                isStretchActive = false;
+                float windupProgress = movement.DartWindupProgress;
+                float windupIntensity = chargedWindupCurve != null ? chargedWindupCurve.Evaluate(windupProgress) : windupProgress;
+                Vector2 windupScale = Vector2.LerpUnclamped(Vector2.one, chargedWindupScale, windupIntensity);
+                transform.localScale = new Vector3(baseScale.x * windupScale.x, baseScale.y * windupScale.y, baseScale.z);
                 return;
             }
+
+            if (!isStretchActive) return;
 
             stretchTimer += Time.deltaTime;
             float progress = currentStretchDuration > 0f ? Mathf.Clamp01(stretchTimer / currentStretchDuration) : 1f;
@@ -772,6 +862,176 @@ namespace KoiGame.Player
                 isStretchActive = false;
                 transform.localScale = baseScale;
             }
+        }
+
+        private void UpdateDartMovementFeedback(bool isDarting)
+        {
+            if (enableDartGlow)
+            {
+                if (isDarting)
+                    EnsureDartGlow();
+                if (dartGlowObject != null)
+                {
+                    dartGlowObject.transform.position = transform.position;
+                    dartGlowObject.transform.localScale = Vector3.one * dartGlowSize;
+                    float targetAlpha = isDarting ? dartGlowAlpha : 0f;
+                    currentDartGlowAlpha = Mathf.MoveTowards(currentDartGlowAlpha, targetAlpha, dartGlowFadeSpeed * Time.deltaTime);
+                    Color color = Color.white;
+                    color.a = currentDartGlowAlpha;
+                    dartGlowRenderer.color = color;
+                    dartGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+                    dartGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 2;
+                }
+            }
+            else if (dartGlowObject != null)
+            {
+                DestroyDartGlow();
+            }
+
+            if (!enableDartAfterimages || !isDarting || spriteRenderer == null)
+            {
+                nextDartAfterimageTime = 0f;
+                return;
+            }
+
+            if (Time.time < nextDartAfterimageTime) return;
+            SpawnDartAfterimage();
+            nextDartAfterimageTime = Time.time + dartAfterimageInterval;
+        }
+
+        private void SpawnDartAfterimage()
+        {
+            var ghost = new GameObject("Koi Dart Afterimage");
+            ghost.transform.position = transform.position;
+            ghost.transform.rotation = transform.rotation;
+            ghost.transform.localScale = transform.lossyScale;
+
+            var ghostRenderer = ghost.AddComponent<SpriteRenderer>();
+            ghostRenderer.sprite = spriteRenderer.sprite;
+            ghostRenderer.flipX = spriteRenderer.flipX;
+            ghostRenderer.flipY = spriteRenderer.flipY;
+            ghostRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+            ghostRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+            ghostRenderer.color = dartAfterimageColor;
+            StartCoroutine(FadeDartAfterimage(ghostRenderer, dartAfterimageDuration));
+        }
+
+        private IEnumerator FadeDartAfterimage(SpriteRenderer ghostRenderer, float duration)
+        {
+            Color baseColor = ghostRenderer.color;
+            float elapsed = 0f;
+            while (elapsed < duration && ghostRenderer != null)
+            {
+                elapsed += Time.deltaTime;
+                Color color = baseColor;
+                color.a = baseColor.a * (1f - Mathf.Clamp01(elapsed / duration));
+                ghostRenderer.color = color;
+                yield return null;
+            }
+
+            if (ghostRenderer != null)
+                Destroy(ghostRenderer.gameObject);
+        }
+
+        private void EnsureDartGlow()
+        {
+            if (dartGlowObject != null || spriteRenderer == null) return;
+            if (dartGlowSprite == null) dartGlowSprite = CreateDartGlowSprite();
+
+            dartGlowObject = new GameObject("Koi Dart Glow");
+            dartGlowObject.layer = gameObject.layer;
+            dartGlowObject.transform.position = transform.position;
+            dartGlowRenderer = dartGlowObject.AddComponent<SpriteRenderer>();
+            dartGlowRenderer.sprite = dartGlowSprite;
+            dartGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+            dartGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 2;
+            dartGlowRenderer.color = new Color(1f, 1f, 1f, 0f);
+        }
+
+        private void DestroyDartGlow()
+        {
+            if (dartGlowObject != null)
+                Destroy(dartGlowObject);
+            dartGlowObject = null;
+            dartGlowRenderer = null;
+            currentDartGlowAlpha = 0f;
+        }
+
+        private void PlayStaminaRecoveryFlash()
+        {
+            if (spriteRenderer == null || staminaRecoveryFlashDuration <= 0f) return;
+            StopStaminaRecoveryFlash();
+
+            staminaRecoveryFlashObject = new GameObject("Koi Stamina Recovery Flash");
+            staminaRecoveryFlashObject.transform.position = transform.position;
+            var renderer = staminaRecoveryFlashObject.AddComponent<SpriteRenderer>();
+            renderer.sprite = dartGlowSprite != null ? dartGlowSprite : (dartGlowSprite = CreateDartGlowSprite());
+            renderer.sortingLayerID = spriteRenderer.sortingLayerID;
+            renderer.sortingOrder = spriteRenderer.sortingOrder + 1;
+            staminaRecoveryFlashCoroutine = StartCoroutine(AnimateStaminaRecoveryFlash(renderer));
+        }
+
+        private IEnumerator AnimateStaminaRecoveryFlash(SpriteRenderer renderer)
+        {
+            float elapsed = 0f;
+            while (elapsed < staminaRecoveryFlashDuration && renderer != null)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / staminaRecoveryFlashDuration);
+                var flashTransform = renderer.transform;
+                flashTransform.position = transform.position;
+                float size = Mathf.Lerp(dartGlowSize, staminaRecoveryFlashSize, t);
+                flashTransform.localScale = Vector3.one * size;
+
+                Color color = staminaRecoveryFlashColor;
+                color.a *= staminaRecoveryFlashAlpha * (1f - t);
+                renderer.color = color;
+                yield return null;
+            }
+
+            if (renderer != null)
+                Destroy(renderer.gameObject);
+            staminaRecoveryFlashObject = null;
+            staminaRecoveryFlashCoroutine = null;
+        }
+
+        private void StopStaminaRecoveryFlash()
+        {
+            if (staminaRecoveryFlashCoroutine != null)
+                StopCoroutine(staminaRecoveryFlashCoroutine);
+            if (staminaRecoveryFlashObject != null)
+                Destroy(staminaRecoveryFlashObject);
+            staminaRecoveryFlashCoroutine = null;
+            staminaRecoveryFlashObject = null;
+        }
+
+        private static Sprite CreateDartGlowSprite()
+        {
+            const int size = 32;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = "Koi Dart Glow Texture",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color[size * size];
+            Vector2 center = new Vector2((size - 1) * 0.5f, (size - 1) * 0.5f);
+            float maxDistance = size * 0.5f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float distance = Vector2.Distance(new Vector2(x, y), center) / maxDistance;
+                    float alpha = Mathf.Pow(Mathf.Clamp01(1f - distance), 2f) * 0.65f;
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
+                }
+            }
+
+            texture.SetPixels(pixels);
+            texture.Apply(false, true);
+            var sprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
+            sprite.name = "Koi Dart Glow";
+            return sprite;
         }
 
         private void InitializeDefaultCurves()

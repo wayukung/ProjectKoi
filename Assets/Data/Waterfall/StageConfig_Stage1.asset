@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StageConfig_Stage1
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Waterfall.StageConfigSO
   stageName: Stage 1 - Rapid Ascent
-  totalChunks: 12
+  totalChunks: 10
   chunkHeight: 15
   subroomCatalog: {fileID: 11400000, guid: 8e5c8267f0812b24ea57655e585352f9, type: 2}
   startChunkPool:
@@ -23,8 +23,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 94008586c4c63ef4e922cf4f3663141d, type: 2}
   - {fileID: 11400000, guid: 401cb29613a25e34d9c3fb99e1f91d3e, type: 2}
   - {fileID: 11400000, guid: 33ce9e91d9f4e724696e2ecf6dbb253e, type: 2}
-  - {fileID: 11400000, guid: 61322694f45ac0043a729b33232e401f, type: 2}
-  - {fileID: 11400000, guid: a29c4e32f5666764eb5e4b6358ee53ca, type: 2}
   endChunkPool:
   - {fileID: 11400000, guid: f6e0fa8e0c5c6a0489153075250c7291, type: 2}
   difficultyCurve:

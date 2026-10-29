@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5d33f7f5c19d74cb130b0a5bbc9a5f, type: 3}
+  m_Name: RunConfig_Default
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Waterfall.RunConfigSO
+  levels:
+  - levelName: Level 1
+    stages:
+    - {fileID: 11400000, guid: 4aa4130a7d778074dbdb3a67ba5d17b9, type: 2}
+    - {fileID: 11400000, guid: 4aa4130a7d778074dbdb3a67ba5d17b9, type: 2}
+    - {fileID: 11400000, guid: 4aa4130a7d778074dbdb3a67ba5d17b9, type: 2}
+  - levelName: Level 2
+    stages:
+    - {fileID: 11400000, guid: 4aa4130a7d778074dbdb3a67ba5d17b9, type: 2}
+    - {fileID: 11400000, guid: 4aa4130a7d778074dbdb3a67ba5d17b9, type: 2}
+    - {fileID: 11400000, guid: 4aa4130a7d778074dbdb3a67ba5d17b9, type: 2}

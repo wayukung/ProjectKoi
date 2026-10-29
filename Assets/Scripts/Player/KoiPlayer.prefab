@@ -15,7 +15,9 @@ GameObject:
   - component: {fileID: 2278012384252060683}
   - component: {fileID: 8396494116513714262}
   - component: {fileID: 8399926778177965593}
-  - component: {fileID: 3378763424731696798}
+  - component: {fileID: 5210092326851999290}
+  - component: {fileID: 7625675572792295498}
+  - component: {fileID: 5633682292755337795}
   m_Layer: 0
   m_Name: KoiPlayer
   m_TagString: Untagged
@@ -138,6 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ec270a3bc6eb2c49b439ae46b693f18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiDownwellMovement
+  activeDartStyle: {fileID: 11400000, guid: e4fd74cf84fd4cf48b8c8b0cfef8c6c4, type: 2}
   steerSpeed: 5
   steerSmoothFactor: 14
   groundSteerMult: 0.4
@@ -146,14 +149,17 @@ MonoBehaviour:
   dartHoldForce: 10
   maxDartHoldTime: 0.15
   earlyReleaseCutoff: 0.45
+  dartProfileDeceleration: 21
+  phaseExitTimeout: 0.5
   leapBoostPower: 3
   leapDuration: 0.9
   leapCooldown: 0.15
   leapBufferTime: 0.12
   leapScaleAmplitude: 1.1
-  leapSteerMult: 0.4
   koiBody: {fileID: 5722615462200643178}
+  leapSteerMult: 0.4
   hurtDuration: 1.3
+  hurtInvincibilityDuration: 1.2
   hurtScaleAmplitude: 0.65
   hurtScaleUpTime: 0.3
   hurtUpwardImpulse: 8
@@ -170,6 +176,7 @@ MonoBehaviour:
     m_Bits: 0
   groundCheckOffset: {x: 0, y: -0.33}
   groundCheckSize: {x: 0.23, y: 0.05}
+  enableBumping: 0
   ceilingCheckOffset: {x: 0, y: 0.27}
   ceilingCheckSize: {x: 0.23, y: 0.05}
   ceilingBumpRecoil: 3
@@ -191,7 +198,7 @@ MonoBehaviour:
   dartBufferTime: 0.12
   dartSfx: {fileID: 8300000, guid: 6fab0f7f5ef3ecb45be4e9e7807a3051, type: 3}
   leapSfx: {fileID: 8300000, guid: 6fab0f7f5ef3ecb45be4e9e7807a3051, type: 3}
-  stompSfx: {fileID: 0}
+  stompSfx: {fileID: 8300000, guid: 71c78649dfb5a7b46a025eff12ee67c3, type: 3}
   hurtSfx: {fileID: 8300000, guid: b64e8ba73bcc27f41a8815a97099f548, type: 3}
   dartSfxPitch: 1
   dartSfxVolume: 1
@@ -254,6 +261,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiStamina
   maxCharges: 3
   currentCharges: 3
+  emptyFallRecoveryDelay: 3
+  emptyFallRecoveryFraction: 0.25
+  recoverySfx: {fileID: 8300000, guid: a3831406680dbe34982b04fac8a1ca50, type: 3}
+  recoverySfxVolume: 1
+  recoverySfxPitch: 1
 --- !u!114 &8399926778177965593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,8 +279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiHealth
   maxHealth: 3
-  invincibilityDuration: 1.2
---- !u!114 &3378763424731696798
+--- !u!114 &5210092326851999290
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -277,11 +288,39 @@ MonoBehaviour:
   m_GameObject: {fileID: 3472995936282735502}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 795c80d9f5666a04f8dd4dce3dfad0b4, type: 3}
+  m_Script: {fileID: 11500000, guid: edbaf70953706ec46b735554504fa393, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiHealth
-  maxHealth: 3
-  invincibilityDuration: 1.2
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiAim2D
+  aimCamera: {fileID: 0}
+  stickDeadzone: 0.2
+--- !u!114 &7625675572792295498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3472995936282735502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e00df625b4dcd49a3e1ba6e488aa46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiAimIndicator
+  arrowSprite: {fileID: -7422211755913209494, guid: 3a444f7aae22f8c44aa25694a091ac75, type: 3}
+  distance: 0.6
+  worldWidth: 0.22
+  spriteAngleOffset: 90
+--- !u!114 &5633682292755337795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3472995936282735502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b5679474f6a2ca45a4f36a0e7d62bee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Player.KoiComboCounter
 --- !u!1 &7178516121444548261
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,6 +452,18 @@ MonoBehaviour:
   hitFlashColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   hitFlashDuration: 0.15
   blinkInterval: 0.1
+  staminaRecoveryFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  staminaRecoveryFlashDuration: 0.12
+  staminaRecoveryFlashSize: 2
+  staminaRecoveryFlashAlpha: 0.85
+  enableDartAfterimages: 1
+  dartAfterimageInterval: 0.035
+  dartAfterimageDuration: 0.14
+  dartAfterimageColor: {r: 1, g: 1, b: 1, a: 0.32}
+  enableDartGlow: 1
+  dartGlowSize: 1.5
+  dartGlowAlpha: 0.42
+  dartGlowFadeSpeed: 14
   defaultSortingOrder: 1
   leapOrHurtSortingOrder: 3
   groundedSortingOrder: 3
@@ -633,4 +684,29 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+  chargedWindupScale: {x: 1.3, y: 0.78}
+  chargedWindupCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   baseScale: {x: 7, y: 7, z: 7}

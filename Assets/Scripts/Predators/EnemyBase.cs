@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using KoiGame.Player;
 using KoiGame.Core;
@@ -7,7 +8,8 @@ namespace KoiGame.Predators
     public enum EnemyKillMethod
     {
         Stomp,
-        Dart
+        Dart,
+        StompOrDart
     }
 
     public abstract class EnemyBase : MonoBehaviour, IStompable
@@ -17,7 +19,7 @@ namespace KoiGame.Predators
         [SerializeField] protected int currentHealth = 1;
 
         [Header("Attack Requirement")]
-        [Tooltip("Stomp enemies die from a valid landing. Dart enemies die only when the player contacts them while IsDarting.")]
+        [Tooltip("Accepted player attacks: a valid stomp, active Dart contact, or either.")]
         [SerializeField] protected EnemyKillMethod killMethod = EnemyKillMethod.Stomp;
 
         [Header("Stomp Settings")]
@@ -51,10 +53,13 @@ namespace KoiGame.Predators
         private int lastResolvedFrame = -1;
         private KoiMovement lastResolvedPlayer;
 
+        public event Action<EnemyBase> Killed;
+
         public float BouncePower => stompBouncePower;
         public bool RefillStaminaOnStomp => refillStaminaOnStomp;
         public EnemyKillMethod KillMethod => killMethod;
-        public bool CanBeStomped => killMethod == EnemyKillMethod.Stomp;
+        public bool CanBeStomped => killMethod == EnemyKillMethod.Stomp || killMethod == EnemyKillMethod.StompOrDart;
+        public bool CanBeDarted => killMethod == EnemyKillMethod.Dart || killMethod == EnemyKillMethod.StompOrDart;
         public bool IsDeadForMovementCheck => isDead || isDestroyed;
 
         protected virtual void Awake()
@@ -97,6 +102,7 @@ namespace KoiGame.Predators
             isDead = true;
 
             DisableAllColliders();
+            Killed?.Invoke(this);
             Destroy(gameObject);
         }
 
@@ -126,7 +132,7 @@ namespace KoiGame.Predators
         public virtual void ApplyDamageToPlayer(KoiMovement player)
         {
             if (isDead) return;
-            if (player == null || player.IsLeaping || player.IsHurt) return;
+            if (player == null || player.IsPhasing || player.IsHurt) return;
 
             if (player.TryGetComponent<IDamageable>(out var damageable))
             {
@@ -152,43 +158,46 @@ namespace KoiGame.Predators
         {
             if (isDead || player == null) return false;
 
-            // Root and child hurtboxes can report the same physics contact in one frame.
-            if (lastResolvedFrame == Time.frameCount && lastResolvedPlayer == player)
+            // A valid stomp always gets first refusal. This is especially important
+            // on the frame a Leap ends: a phase-protected contact may have already
+            // been reported earlier in the same frame, but it must not consume the
+            // contact-resolution slot before the player can stomp.
+            if (CanBeStomped && !player.IsPhasing && !player.IsHurt && IsValidStomp(player, playerCollider))
             {
+                if (lastResolvedFrame == Time.frameCount && lastResolvedPlayer == player)
+                    return true;
+
+                lastResolvedFrame = Time.frameCount;
+                lastResolvedPlayer = player;
+                return OnStomped(player);
+            }
+
+            // A Dart starting after an earlier contact in this render frame must
+            // still win; render frames can contain multiple physics steps.
+            if (CanBeDarted && player.IsDarting && !player.IsHurt)
+            {
+                lastResolvedFrame = Time.frameCount;
+                lastResolvedPlayer = player;
+                KillByDart(player);
                 return true;
             }
+
+            // Root and child hurtboxes can report the same resolved contact in one step.
+            if (lastResolvedFrame == Time.frameCount && lastResolvedPlayer == player)
+                return true;
+
+            // Leap, upward post-Leap recovery, and hurt remain safe passage. These
+            // contacts are deliberately not marked resolved so a later stomp can win.
+            if (player.IsPhasing || player.IsLeapContactGrace || player.IsHurt)
+                return false;
 
             lastResolvedFrame = Time.frameCount;
             lastResolvedPlayer = player;
-
-            if (killMethod == EnemyKillMethod.Dart)
-            {
-                if (player.IsDarting)
-                {
-                    KillByDart();
-                    return true;
-                }
-
-                // Leap remains safe passage for both enemy types.
-                ApplyDamageToPlayer(player);
-                return false;
-            }
-
-            if (player.IsLeaping || player.IsHurt)
-            {
-                return false;
-            }
-
-            if (IsValidStomp(player, playerCollider) && OnStomped(player))
-            {
-                return true;
-            }
-
             ApplyDamageToPlayer(player);
             return false;
         }
 
-        private void KillByDart()
+        private void KillByDart(KoiMovement player)
         {
             if (isDead) return;
 
@@ -198,6 +207,7 @@ namespace KoiGame.Predators
             DisableAllColliders();
             PlayOneShotAtPosition(dartKillSfx, dartKillSfxPitch, dartKillSfxVolume, "EnemyDartKillSFX");
             OnDeath();
+            player.NotifyAttackHit();
         }
 
         /// <summary>
@@ -205,7 +215,7 @@ namespace KoiGame.Predators
         /// </summary>
         public virtual bool IsValidStomp(KoiMovement player, Collider2D playerCollider = null)
         {
-            if (!CanBeStomped || isDead || player == null || player.IsHurt || player.IsLeaping) return false;
+            if (!CanBeStomped || isDead || player == null || player.IsHurt || player.IsPhasing) return false;
             if (player.Velocity.y > maxUpwardStompVelocity) return false;
 
             if (playerCollider == null)
@@ -228,7 +238,7 @@ namespace KoiGame.Predators
         // --- IStompable Implementation ---
         public virtual bool OnStomped(KoiMovement player)
         {
-            if (!CanBeStomped || isDead || player == null || player.IsHurt || player.IsLeaping) return false;
+            if (!CanBeStomped || isDead || player == null || player.IsHurt || player.IsPhasing) return false;
             if (!IsValidStomp(player)) return false;
 
             // Mark dead and disable colliders before player callbacks to eliminate trigger races.
@@ -249,6 +259,7 @@ namespace KoiGame.Predators
 
             currentHealth = 0;
             OnDeath();
+            player.NotifyAttackHit();
             return true;
         }
 

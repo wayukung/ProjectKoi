@@ -23,18 +23,26 @@ namespace KoiGame.Waterfall
         [Header("Transition Motion")]
         [SerializeField] private float ascentDuration = 0.4f;
         [SerializeField] private float ascentDistance = 1.25f;
+        [Header("Death")]
+        [SerializeField] private AudioClip deathSfx;
+        [SerializeField, Range(0f, 1f)] private float deathSfxVolume = 1f;
+        [SerializeField, Range(0.1f, 3f)] private float deathSfxPitch = 1f;
+        [SerializeField, Min(0f)] private float deathScreenDelay = 2f;
 
         private StageExitTrigger activeExit;
         private int currentStageIndex;
         private int generationId;
         private bool transitioning;
         private bool completed;
+        private bool gameOver;
+        private Coroutine deathScreenCoroutine;
         private RunConfigSO runtimeFallbackConfig;
 
         public int CurrentLevel => currentStageIndex / 3 + 1;
         public int CurrentStage => currentStageIndex % 3 + 1;
         public bool IsTransitioning => transitioning;
         public bool IsCompleted => completed;
+        public bool IsGameOver => gameOver;
         public event Action<int, int> OnStageStarted;
         public event Action OnRunCompleted;
 
@@ -65,15 +73,20 @@ namespace KoiGame.Waterfall
             BeginStage(0, true);
         }
 
+        private void OnEnable()
+        {
+            if (health != null) health.OnDeath += HandlePlayerDeath;
+        }
+
         private void Update()
         {
-            if (transitioning || completed || activeExit == null || player == null) return;
+            if (transitioning || completed || gameOver || activeExit == null || player == null) return;
             if (activeExit.ContainsPlayer(player)) RequestStageClear(activeExit, player);
         }
 
         public bool RequestStageClear(StageExitTrigger source, KoiMovement requestPlayer)
         {
-            if (transitioning || completed || (subroomController != null && (subroomController.IsDecisionActive || subroomController.IsTransitionRunning)) || source == null || source != activeExit || requestPlayer != player || health == null || !health.IsAlive)
+            if (transitioning || completed || gameOver || (subroomController != null && (subroomController.IsDecisionActive || subroomController.IsTransitionRunning)) || source == null || source != activeExit || requestPlayer != player || health == null || !health.IsAlive)
                 return false;
             transitioning = true;
             StartCoroutine(AdvanceStage());
@@ -82,9 +95,16 @@ namespace KoiGame.Waterfall
 
         public void RestartRun()
         {
-            if (!completed || transitioning) return;
+            if ((!completed && !gameOver) || transitioning) return;
             completed = false;
-            if (health != null) health.ResetHealth();
+            gameOver = false;
+            if (deathScreenCoroutine != null)
+            {
+                StopCoroutine(deathScreenCoroutine);
+                deathScreenCoroutine = null;
+            }
+            player?.ResetRunDartUpgrades();
+            if (health != null) health.ResetRunHealth();
             if (transitionView != null) transitionView.ResetView();
             SetTransitionAscentVisual(false);
             cameraController?.UnlockPosition();
@@ -96,8 +116,10 @@ namespace KoiGame.Waterfall
 
         private void OnDisable()
         {
-            if (transitioning)
+            if (health != null) health.OnDeath -= HandlePlayerDeath;
+            if (transitioning || deathScreenCoroutine != null)
                 StopAllCoroutines();
+            deathScreenCoroutine = null;
             if (player != null && player.IsTransitionSuspended)
                 player.SetTransitionSuspended(false);
             if (transitionView != null)
@@ -106,6 +128,40 @@ namespace KoiGame.Waterfall
             cameraController?.UnlockPosition();
             transitioning = false;
             activeExit = null;
+        }
+
+        private void HandlePlayerDeath()
+        {
+            if (gameOver) return;
+            gameOver = true;
+            activeExit = null;
+            if (cameraShake != null) cameraShake.ClearShake();
+            cameraController?.LockPosition();
+            PlayDeathSfx();
+            if (deathScreenCoroutine != null) StopCoroutine(deathScreenCoroutine);
+            deathScreenCoroutine = StartCoroutine(ShowDeathScreenAfterDelay());
+        }
+
+        private IEnumerator ShowDeathScreenAfterDelay()
+        {
+            if (deathScreenDelay > 0f)
+                yield return new WaitForSecondsRealtime(deathScreenDelay);
+            deathScreenCoroutine = null;
+            if (gameOver && transitionView != null)
+                transitionView.ShowGameOver(RestartRun);
+        }
+
+        private void PlayDeathSfx()
+        {
+            if (deathSfx == null) return;
+            var soundObject = new GameObject("PlayerDeathSFX");
+            var source = soundObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.volume = deathSfxVolume;
+            source.pitch = deathSfxPitch;
+            source.PlayOneShot(deathSfx);
+            Destroy(soundObject, deathSfx.length / Mathf.Max(0.1f, Mathf.Abs(deathSfxPitch)) + 0.1f);
         }
 
         private IEnumerator AdvanceStage()

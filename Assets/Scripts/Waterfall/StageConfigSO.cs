@@ -11,8 +11,8 @@ namespace KoiGame.Waterfall
 
         [Header("Stage Structure")]
         [Range(1, 50)]
-        [Tooltip("Total number of chunks in this stage (default 10).")]
-        public int totalChunks = 10;
+        [Tooltip("Total number of chunks in this stage (the current run format uses 12).")]
+        public int totalChunks = 12;
 
         [Tooltip("Standard chunk height in world units.")]
         public float chunkHeight = 15f;
@@ -24,10 +24,10 @@ namespace KoiGame.Waterfall
         [Tooltip("Pool of start chunks for Slot 0 (safe player spawn area).")]
         public List<ChunkDataSO> startChunkPool = new();
 
-        [Tooltip("Pool of middle gameplay chunks for Slots 1 to 8.")]
+        [Tooltip("Pool of middle gameplay chunks for Slots 1 to 10.")]
         public List<ChunkDataSO> middleChunkPool = new();
 
-        [Tooltip("Pool of summit/end chunks for Slot 9 (stage clear, summit goal).")]
+        [Tooltip("Pool of summit/end chunks for Slot 11 (stage clear, summit goal).")]
         public List<ChunkDataSO> endChunkPool = new();
 
         [Header("Difficulty Curve")]

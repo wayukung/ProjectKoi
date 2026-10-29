@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3584616603683253083}
   - component: {fileID: 5423979051384295647}
   - component: {fileID: 3518275774942681090}
+  - component: {fileID: 5223969446913702974}
   m_Layer: 6
   m_Name: DartChasingEnemy
   m_TagString: Untagged
@@ -212,6 +213,20 @@ MonoBehaviour:
   dartKillSfxVolume: 1
   contactDamage: 1
   knockbackForce: 12
-  chaseSpeed: 1.5
+  chaseSpeed: 2
   detectionRadius: 8
   chaseHorizontalOnly: 0
+--- !u!114 &5223969446913702974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3749670303073550240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d289989174f6c8345a7882896b0cb1ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Points.EnemyPointDrop
+  pointValue: 1
+  pointSystem: {fileID: 0}

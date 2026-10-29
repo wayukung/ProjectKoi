@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 3584616603683253083}
   - component: {fileID: 2491408502958401242}
   - component: {fileID: 5423979051384295647}
+  - component: {fileID: 8986728639124787297}
   m_Layer: 6
   m_Name: StompPatrolEnemy
   m_TagString: Untagged
@@ -299,3 +300,17 @@ MonoBehaviour:
     m_Bits: 384
   collisionClearance: 0.02
   castBufferSize: 8
+--- !u!114 &8986728639124787297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3749670303073550240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d289989174f6c8345a7882896b0cb1ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Points.EnemyPointDrop
+  pointValue: 1
+  pointSystem: {fileID: 0}

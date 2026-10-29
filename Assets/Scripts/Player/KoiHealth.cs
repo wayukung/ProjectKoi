@@ -14,9 +14,9 @@ namespace KoiGame.Player
         [Header("Health Config")]
         [Tooltip("Maximum health capacity")]
         [SerializeField] private int maxHealth = 3;
-        [Tooltip("Duration of invincibility (I-frames) after taking damage in seconds")]
-        [SerializeField] private float invincibilityDuration = 1.8f;
 
+        private int startingMaxHealth;
+        private int runMaxHealthBonus;
         private int currentHealth;
         private float invincibilityTimer;
         private bool isDead;
@@ -24,7 +24,7 @@ namespace KoiGame.Player
 
         public int CurrentHealth => (currentHealth <= 0 && !isDead) ? maxHealth : currentHealth;
         public int MaxHealth => maxHealth;
-        public bool IsInvincible => invincibilityTimer > 0f || (movement != null && (movement.IsLeaping || movement.IsHurt));
+        public bool IsInvincible => invincibilityTimer > 0f || (movement != null && (movement.IsPhasing || movement.IsTransitionSuspended));
         public bool IsAlive => !isDead;
 
         // --- EVENT SIGNALS ---
@@ -46,6 +46,7 @@ namespace KoiGame.Player
         private void Awake()
         {
             movement = GetComponent<KoiMovement>();
+            startingMaxHealth = maxHealth;
             currentHealth = maxHealth;
         }
 
@@ -71,15 +72,20 @@ namespace KoiGame.Player
             if (isDead || IsInvincible) return false;
 
             currentHealth = Mathf.Max(0, currentHealth - damageInfo.Amount);
-            invincibilityTimer = invincibilityDuration;
+            bool diedFromHit = currentHealth <= 0;
+            invincibilityTimer = diedFromHit ? 0f : movement.HurtInvincibilityDuration;
 
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
             OnDamageTaken?.Invoke(damageInfo);
-            OnInvincibilityStateChanged?.Invoke(true);
 
-            if (currentHealth <= 0)
+            if (diedFromHit)
             {
+                OnInvincibilityStateChanged?.Invoke(false);
                 Die();
+            }
+            else
+            {
+                OnInvincibilityStateChanged?.Invoke(true);
             }
 
             return true;
@@ -92,6 +98,32 @@ namespace KoiGame.Player
             currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
             OnHealed?.Invoke(amount);
+        }
+
+        public void AddRunMaxHealth(int amount, int healAmount)
+        {
+            if (isDead || amount <= 0) return;
+
+            runMaxHealthBonus += amount;
+            maxHealth = startingMaxHealth + runMaxHealthBonus;
+            int previousHealth = currentHealth;
+            currentHealth = Mathf.Min(maxHealth, currentHealth + Mathf.Max(0, healAmount));
+            int healedAmount = currentHealth - previousHealth;
+
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
+            if (healedAmount > 0)
+                OnHealed?.Invoke(healedAmount);
+        }
+
+        public void ResetRunHealth()
+        {
+            isDead = false;
+            invincibilityTimer = 0f;
+            runMaxHealthBonus = 0;
+            maxHealth = startingMaxHealth;
+            currentHealth = maxHealth;
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
+            OnInvincibilityStateChanged?.Invoke(false);
         }
 
         public void ResetHealth()

@@ -98,7 +98,7 @@
 
 ### 2.9 Point System
 * [`PointSystem.cs`](file:///f:/Unity/Projects/ProjectKoi/Assets/Scripts/Points/PointSystem.cs) owns a run-scoped [`PointWallet`](file:///f:/Unity/Projects/ProjectKoi/Assets/Scripts/Points/PointWallet.cs). Points reset at the start of 1-1 and persist across normal stage transitions and the six-stage run. The wallet exposes `TrySpend` for the future shop.
-* [`PointOrb.prefab`](file:///f:/Unity/Projects/ProjectKoi/Assets/VFX/PointOrb.prefab) uses a dynamic Rigidbody2D with zero Unity gravity and a CircleCollider2D. It collides with `Ground`, `Border`, and `SolidObstacle`, scatters from the enemy death position, then accelerates toward the player after a delay when the path is not blocked by terrain.
+* [`PointOrb.prefab`](file:///f:/Unity/Projects/ProjectKoi/Assets/VFX/PointOrb.prefab) uses a dynamic Rigidbody2D with zero Unity gravity and a CircleCollider2D. It collides with `Ground`, `Border`, and `SolidObstacle` while loose, scatters from the enemy death position, then disables its collider and accelerates toward the player after a delay once suction begins, allowing the attracted orb to pass through obstacles.
 * [`PointCollector.cs`](file:///f:/Unity/Projects/ProjectKoi/Assets/Scripts/Points/PointCollector.cs) is attached to `KoiPlayer`. The Inspector controls attraction range and collection range. Current defaults are 2.5 and 0.18 units; the orb controls attraction delay, gravity, acceleration, and maximum attraction speed.
 * Orb scale is `2.5 + (pointValue - 1) * 0.25`, so higher-value drops are visibly larger. [`PointHUD.cs`](file:///f:/Unity/Projects/ProjectKoi/Assets/Scripts/UI/PointHUD.cs) displays the current balance in the top-right of the existing Canvas.
 
