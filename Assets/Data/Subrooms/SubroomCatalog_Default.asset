@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25294cb3df3f73348a9088ebe3318b37, type: 3}
+  m_Name: SubroomCatalog_Default
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Subrooms.SubroomCatalogSO
+  entries:
+  - kind: 0
+    left: {fileID: 393249948886943554, guid: 356162eeec851bc4a8ceb5c102d0d415, type: 3}
+    right: {fileID: 7052937903138615320, guid: fa93f522ce3e8fd40b11d851fc984949, type: 3}
+  - kind: 1
+    left: {fileID: 3946939284225190236, guid: 160e2f26aac521e47aeb4511154f496f, type: 3}
+    right: {fileID: 8893729754868666160, guid: eac9401f5c71f92458852645f8e3a551, type: 3}

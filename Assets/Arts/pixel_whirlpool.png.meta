@@ -1,0 +1,2706 @@
+fileFormatVersion: 2
+guid: 351bf4fd61a5ee540b4aed7a68924461
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6265862514714839575
+    second: pixel_whirlpool_0
+  - first:
+      213: 8419236125742773520
+    second: pixel_whirlpool_1
+  - first:
+      213: -3257131990871806606
+    second: pixel_whirlpool_2
+  - first:
+      213: 2636763396386625823
+    second: pixel_whirlpool_3
+  - first:
+      213: 6544507028162892633
+    second: pixel_whirlpool_4
+  - first:
+      213: 4060664366533737380
+    second: pixel_whirlpool_5
+  - first:
+      213: 2574842381889037892
+    second: pixel_whirlpool_6
+  - first:
+      213: 5494692077881076141
+    second: pixel_whirlpool_7
+  - first:
+      213: 5656610114755266268
+    second: pixel_whirlpool_8
+  - first:
+      213: 4951917742470811717
+    second: pixel_whirlpool_9
+  - first:
+      213: -652120168433550984
+    second: pixel_whirlpool_10
+  - first:
+      213: 2326650791400712161
+    second: pixel_whirlpool_11
+  - first:
+      213: 7766434376535699988
+    second: pixel_whirlpool_12
+  - first:
+      213: 6782835093028630431
+    second: pixel_whirlpool_13
+  - first:
+      213: -9147243430688748144
+    second: pixel_whirlpool_14
+  - first:
+      213: 7087994915044455814
+    second: pixel_whirlpool_15
+  - first:
+      213: 2389526088168829383
+    second: pixel_whirlpool_16
+  - first:
+      213: 5322164393550227376
+    second: pixel_whirlpool_17
+  - first:
+      213: 5296351585826453286
+    second: pixel_whirlpool_18
+  - first:
+      213: -2084131441304180397
+    second: pixel_whirlpool_19
+  - first:
+      213: 2449554794366763058
+    second: pixel_whirlpool_20
+  - first:
+      213: 36136001839122048
+    second: pixel_whirlpool_21
+  - first:
+      213: 5562236096533156769
+    second: pixel_whirlpool_22
+  - first:
+      213: -4830048002932006787
+    second: pixel_whirlpool_23
+  - first:
+      213: -7783545004984599958
+    second: pixel_whirlpool_24
+  - first:
+      213: 7266474964067903020
+    second: pixel_whirlpool_25
+  - first:
+      213: 6357135317633728193
+    second: pixel_whirlpool_26
+  - first:
+      213: 6609717027661353573
+    second: pixel_whirlpool_27
+  - first:
+      213: 8335633588086134639
+    second: pixel_whirlpool_28
+  - first:
+      213: 4584336768421117375
+    second: pixel_whirlpool_29
+  - first:
+      213: 5992240302162755560
+    second: pixel_whirlpool_30
+  - first:
+      213: -1687566740256903563
+    second: pixel_whirlpool_31
+  - first:
+      213: -1983596431231579851
+    second: pixel_whirlpool_32
+  - first:
+      213: -2877829370563477948
+    second: pixel_whirlpool_33
+  - first:
+      213: 5564418943132872416
+    second: pixel_whirlpool_34
+  - first:
+      213: -6652445759536783082
+    second: pixel_whirlpool_35
+  - first:
+      213: 1069551260137737282
+    second: pixel_whirlpool_36
+  - first:
+      213: 8773757570984339610
+    second: pixel_whirlpool_37
+  - first:
+      213: 3531753308920312833
+    second: pixel_whirlpool_38
+  - first:
+      213: 1358634754858403537
+    second: pixel_whirlpool_39
+  - first:
+      213: -1316395518088794111
+    second: pixel_whirlpool_40
+  - first:
+      213: 8324664462799321758
+    second: pixel_whirlpool_41
+  - first:
+      213: -664012015445781988
+    second: pixel_whirlpool_42
+  - first:
+      213: 6130238387850658011
+    second: pixel_whirlpool_43
+  - first:
+      213: 7218463422807347006
+    second: pixel_whirlpool_44
+  - first:
+      213: -1212468679803925022
+    second: pixel_whirlpool_45
+  - first:
+      213: 2604023807379312303
+    second: pixel_whirlpool_46
+  - first:
+      213: -8792973491548656856
+    second: pixel_whirlpool_47
+  - first:
+      213: -7526722730224553606
+    second: pixel_whirlpool_48
+  - first:
+      213: 2909395231792598439
+    second: pixel_whirlpool_49
+  - first:
+      213: -8693497123305916793
+    second: pixel_whirlpool_50
+  - first:
+      213: -8355625552436067362
+    second: pixel_whirlpool_51
+  - first:
+      213: 6532995381568152727
+    second: pixel_whirlpool_52
+  - first:
+      213: -1336660157561261893
+    second: pixel_whirlpool_53
+  - first:
+      213: -8511507658061380455
+    second: pixel_whirlpool_54
+  - first:
+      213: 5013947198043235028
+    second: pixel_whirlpool_55
+  - first:
+      213: -2985944583688328743
+    second: pixel_whirlpool_56
+  - first:
+      213: 147019919506460865
+    second: pixel_whirlpool_57
+  - first:
+      213: -5471968322007026448
+    second: pixel_whirlpool_58
+  - first:
+      213: 3271969214022033109
+    second: pixel_whirlpool_59
+  - first:
+      213: -6390166201480600511
+    second: pixel_whirlpool_60
+  - first:
+      213: -2389298366564780393
+    second: pixel_whirlpool_61
+  - first:
+      213: 1186712352223551331
+    second: pixel_whirlpool_62
+  - first:
+      213: -2585203648710053402
+    second: pixel_whirlpool_63
+  - first:
+      213: -3092670832538150516
+    second: pixel_whirlpool_64
+  - first:
+      213: 8192014423301096752
+    second: pixel_whirlpool_65
+  - first:
+      213: 3202030117638696456
+    second: pixel_whirlpool_66
+  - first:
+      213: -2625756748834569056
+    second: pixel_whirlpool_67
+  - first:
+      213: -7229765504803165448
+    second: pixel_whirlpool_68
+  - first:
+      213: 6693469454451918023
+    second: pixel_whirlpool_69
+  - first:
+      213: 1861510558301365217
+    second: pixel_whirlpool_70
+  - first:
+      213: 1631938565288482798
+    second: pixel_whirlpool_71
+  - first:
+      213: 1343932176626364545
+    second: pixel_whirlpool_72
+  - first:
+      213: 1908585793144704476
+    second: pixel_whirlpool_73
+  - first:
+      213: -3447899689068855985
+    second: pixel_whirlpool_74
+  - first:
+      213: 1012935929822675354
+    second: pixel_whirlpool_75
+  - first:
+      213: 3731751466406519259
+    second: pixel_whirlpool_76
+  - first:
+      213: -730473401886306188
+    second: pixel_whirlpool_77
+  - first:
+      213: -1800854654819186673
+    second: pixel_whirlpool_78
+  - first:
+      213: 4180299100371680216
+    second: pixel_whirlpool_79
+  - first:
+      213: -3355583074086717895
+    second: pixel_whirlpool_80
+  - first:
+      213: 1040305300171791456
+    second: pixel_whirlpool_81
+  - first:
+      213: -6240357102992135736
+    second: pixel_whirlpool_82
+  - first:
+      213: -6867194092371622316
+    second: pixel_whirlpool_83
+  - first:
+      213: 4290330477435954678
+    second: pixel_whirlpool_84
+  - first:
+      213: -7859227332764115885
+    second: pixel_whirlpool_85
+  - first:
+      213: -3100004061851113307
+    second: pixel_whirlpool_86
+  - first:
+      213: 4675469874906077532
+    second: pixel_whirlpool_87
+  - first:
+      213: -434724932382705521
+    second: pixel_whirlpool_88
+  - first:
+      213: -7193513822640226464
+    second: pixel_whirlpool_89
+  - first:
+      213: 48021743128261260
+    second: pixel_whirlpool_90
+  - first:
+      213: -1967454550794103866
+    second: pixel_whirlpool_91
+  - first:
+      213: -3908501864940180790
+    second: pixel_whirlpool_92
+  - first:
+      213: -7301109527506478079
+    second: pixel_whirlpool_93
+  - first:
+      213: 139701738475377082
+    second: pixel_whirlpool_94
+  - first:
+      213: 455431301767471322
+    second: pixel_whirlpool_95
+  - first:
+      213: -1039578994397362628
+    second: pixel_whirlpool_96
+  - first:
+      213: 4165963125501777893
+    second: pixel_whirlpool_97
+  - first:
+      213: 2164393840529433270
+    second: pixel_whirlpool_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pixel_whirlpool_0
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1098
+        width: 184
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e57cf6ad3f2b09a0800000000000000
+      internalID: -6265862514714839575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_1
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1040
+        width: 321
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015b80b36a227d470800000000000000
+      internalID: 8419236125742773520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_2
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 1179
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27d668916b75cc2d0800000000000000
+      internalID: -3257131990871806606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_3
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1209
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19906eb65aa79420800000000000000
+      internalID: 2636763396386625823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_4
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1203
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95352b3c772c2da50800000000000000
+      internalID: 6544507028162892633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_5
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1173
+        width: 27
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab745f1ab06a5830800000000000000
+      internalID: 4060664366533737380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_6
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1183
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446ed15118dabb320800000000000000
+      internalID: 2574842381889037892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_7
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 1050
+        width: 116
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9214c2551114c40800000000000000
+      internalID: 5494692077881076141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_8
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1195
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd68edaede0508e40800000000000000
+      internalID: 5656610114755266268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_9
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 1163
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5405dec43feb8b440800000000000000
+      internalID: 4951917742470811717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_10
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 1156
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87976a1792433f6f0800000000000000
+      internalID: -652120168433550984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_11
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 1154
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e722d1519ce94020800000000000000
+      internalID: 2326650791400712161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_12
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 1152
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412fac8caeae7cb60800000000000000
+      internalID: 7766434376535699988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_13
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1138
+        width: 29
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f66028498712e50800000000000000
+      internalID: 6782835093028630431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_14
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 1136
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d85cf50967e0180800000000000000
+      internalID: -9147243430688748144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_15
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1140
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685fff842dd9d5260800000000000000
+      internalID: 7087994915044455814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_16
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 1146
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1f4d2215d492120800000000000000
+      internalID: 2389526088168829383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_17
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 1126
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b72bc161502cd940800000000000000
+      internalID: 5322164393550227376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_18
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 1106
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62733ceb4bb608940800000000000000
+      internalID: 5296351585826453286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_19
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 1112
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35967df0f7da313e0800000000000000
+      internalID: -2084131441304180397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_20
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 1058
+        width: 59
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23006107b119ef120800000000000000
+      internalID: 2449554794366763058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 1094
+        width: 49
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08649319081608000800000000000000
+      internalID: 36136001839122048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_22
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1112
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3d6b28248013d40800000000000000
+      internalID: 5562236096533156769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_23
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 1116
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7027299ee838fcb0800000000000000
+      internalID: -4830048002932006787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_24
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 1062
+        width: 102
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a70a49e0b4bf390800000000000000
+      internalID: -7783545004984599958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_25
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 985
+        width: 80
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c26698afa74b7d460800000000000000
+      internalID: 7266474964067903020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_26
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1092
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cef5acc3e4193850800000000000000
+      internalID: 6357135317633728193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_27
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 1052
+        width: 25
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5621b9bed9e6abb50800000000000000
+      internalID: 6609717027661353573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 1072
+        height: 1039
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6750b3959e1ea370800000000000000
+      internalID: 8335633588086134639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_29
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 1048
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbdb0848006de9f30800000000000000
+      internalID: 4584336768421117375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_30
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 966
+        width: 242
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efb03b7ec6b82350800000000000000
+      internalID: 5992240302162755560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_31
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 1034
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e2938adfe8498e0800000000000000
+      internalID: -1687566740256903563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_32
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 1052
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53985ba2e89d874e0800000000000000
+      internalID: -1983596431231579851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_33
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 1016
+        width: 27
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44eb0635f65ef08d0800000000000000
+      internalID: -2877829370563477948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 714
+        width: 116
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eea3e61c89c83d40800000000000000
+      internalID: 5564418943132872416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_35
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 934
+        width: 62
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611a14fe3d3cda3a0800000000000000
+      internalID: -6652445759536783082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_36
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 914
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24cc491543fc7de00800000000000000
+      internalID: 1069551260137737282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_37
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 905
+        width: 77
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a986ae38606a2c970800000000000000
+      internalID: 8773757570984339610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_38
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 897
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10471842cee430130800000000000000
+      internalID: 3531753308920312833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_39
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 982
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6c5d67c17dad210800000000000000
+      internalID: 1358634754858403537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_40
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 879
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100b66830493bbde0800000000000000
+      internalID: -1316395518088794111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_41
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1000
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ab8731936278370800000000000000
+      internalID: 8324664462799321758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_42
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 950
+        width: 19
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1253cc0794f8c6f0800000000000000
+      internalID: -664012015445781988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_43
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 712
+        width: 136
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd04d48955bf21550800000000000000
+      internalID: 6130238387850658011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_44
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 953
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f059cec322d2460800000000000000
+      internalID: 7218463422807347006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_45
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 980
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed000fd8227c2fe0800000000000000
+      internalID: -1212468679803925022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_46
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 924
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae01892bd9532420800000000000000
+      internalID: 2604023807379312303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_47
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 981
+        width: 62
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82be0d4523519f580800000000000000
+      internalID: -8792973491548656856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_48
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 905
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a717b1e1e85bb8790800000000000000
+      internalID: -7526722730224553606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_49
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 875
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad86367c8f306820800000000000000
+      internalID: 2909395231792598439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_50
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 867
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786787d2d6e7a5780800000000000000
+      internalID: -8693497123305916793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_51
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 875
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed30fde74dada0c80800000000000000
+      internalID: -8355625552436067362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_52
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 869
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79423adafacd9aa50800000000000000
+      internalID: 6532995381568152727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_53
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 752
+        width: 54
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0b42b2baa337de0800000000000000
+      internalID: -1336660157561261893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_54
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 602
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9940c3281ec01e980800000000000000
+      internalID: -8511507658061380455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_55
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 546
+        width: 156
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2aeed596e159540800000000000000
+      internalID: 5013947198043235028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_56
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 451
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9614aa83bcf86d0800000000000000
+      internalID: -2985944583688328743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_57
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 383
+        width: 103
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0d61d76d15a0200800000000000000
+      internalID: 147019919506460865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_58
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 290
+        width: 172
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4b4988dc9af04b0800000000000000
+      internalID: -5471968322007026448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_59
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 439
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de1ccd1aae586d20800000000000000
+      internalID: 3271969214022033109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_60
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 433
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144aa0142b19157a0800000000000000
+      internalID: -6390166201480600511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_61
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 416
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7963c7e6bc187ded0800000000000000
+      internalID: -2389298366564780393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_62
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 393
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f5adcc89c087010800000000000000
+      internalID: 1186712352223551331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_63
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 401
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1f79e7af28f1cd0800000000000000
+      internalID: -2585203648710053402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_64
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 373
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c891a537340a415d0800000000000000
+      internalID: -3092670832538150516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_65
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 377
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0350dbff6b1efa170800000000000000
+      internalID: 8192014423301096752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_66
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 379
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ee4f94d65ef6c20800000000000000
+      internalID: 3202030117638696456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_67
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 377
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4812716207f8bd0800000000000000
+      internalID: -2625756748834569056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_68
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 377
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8faa5dc0496baab90800000000000000
+      internalID: -7229765504803165448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_69
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 337
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c4c88b510bf3ec50800000000000000
+      internalID: 6693469454451918023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_70
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 316
+        width: 30
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e321357df965d910800000000000000
+      internalID: 1861510558301365217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_71
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 351
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7d74f8a7fc5a610800000000000000
+      internalID: 1631938565288482798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_72
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 341
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1803806b13b96a210800000000000000
+      internalID: 1343932176626364545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_73
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 328
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd4fbfaaa8ac7a10800000000000000
+      internalID: 1908585793144704476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_74
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 320
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4dfed320899620d0800000000000000
+      internalID: -3447899689068855985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_75
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 320
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a918f458cdbae0e00800000000000000
+      internalID: 1012935929822675354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_76
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 312
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd12431ef28d9c330800000000000000
+      internalID: 3731751466406519259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_77
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 272
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47012baaf46dcd5f0800000000000000
+      internalID: -730473401886306188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_78
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 286
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08c4679b341207e0800000000000000
+      internalID: -1800854654819186673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_79
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 272
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbf98432e7630a30800000000000000
+      internalID: 4180299100371680216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_80
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 272
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9367fb609f29e61d0800000000000000
+      internalID: -3355583074086717895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_81
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 288
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c12b2a828ef6e00800000000000000
+      internalID: 1040305300171791456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_82
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 240
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c96194174cc569a0800000000000000
+      internalID: -6240357102992135736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_83
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 278
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45647806b53d2b0a0800000000000000
+      internalID: -6867194092371622316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_84
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 212
+        width: 57
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f52a9c86d05a8b30800000000000000
+      internalID: 4290330477435954678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_85
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 250
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35cdd8d716a6ee290800000000000000
+      internalID: -7859227332764115885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_86
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 242
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8a813fab29af4d0800000000000000
+      internalID: -3100004061851113307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_87
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 228
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5911db541b92e040800000000000000
+      internalID: 4675469874906077532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_88
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 93
+        width: 120
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88b25e2afb87f9f0800000000000000
+      internalID: -434724932382705521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_89
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 170
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fbaaa8a418b2c90800000000000000
+      internalID: -7193513822640226464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_90
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 134
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82b7ac558b9aa000800000000000000
+      internalID: 48021743128261260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_91
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 114
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c31134928232b4e0800000000000000
+      internalID: -1967454550794103866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_92
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 136
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acae940134632c9c0800000000000000
+      internalID: -3908501864940180790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_93
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 94
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c91c2519f3daa90800000000000000
+      internalID: -7301109527506478079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_94
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 95
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab15450bdf150f100800000000000000
+      internalID: 139701738475377082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_95
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 63
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0a1712b54025600800000000000000
+      internalID: 455431301767471322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_96
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 87
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36ccfa996ca291f0800000000000000
+      internalID: -1039578994397362628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_97
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 69
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7d8e2f36970d930800000000000000
+      internalID: 4165963125501777893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_whirlpool_98
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 69
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2ecc20bb8790e10800000000000000
+      internalID: 2164393840529433270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pixel_whirlpool_0: -6265862514714839575
+      pixel_whirlpool_1: 8419236125742773520
+      pixel_whirlpool_10: -652120168433550984
+      pixel_whirlpool_11: 2326650791400712161
+      pixel_whirlpool_12: 7766434376535699988
+      pixel_whirlpool_13: 6782835093028630431
+      pixel_whirlpool_14: -9147243430688748144
+      pixel_whirlpool_15: 7087994915044455814
+      pixel_whirlpool_16: 2389526088168829383
+      pixel_whirlpool_17: 5322164393550227376
+      pixel_whirlpool_18: 5296351585826453286
+      pixel_whirlpool_19: -2084131441304180397
+      pixel_whirlpool_2: -3257131990871806606
+      pixel_whirlpool_20: 2449554794366763058
+      pixel_whirlpool_21: 36136001839122048
+      pixel_whirlpool_22: 5562236096533156769
+      pixel_whirlpool_23: -4830048002932006787
+      pixel_whirlpool_24: -7783545004984599958
+      pixel_whirlpool_25: 7266474964067903020
+      pixel_whirlpool_26: 6357135317633728193
+      pixel_whirlpool_27: 6609717027661353573
+      pixel_whirlpool_28: 8335633588086134639
+      pixel_whirlpool_29: 4584336768421117375
+      pixel_whirlpool_3: 2636763396386625823
+      pixel_whirlpool_30: 5992240302162755560
+      pixel_whirlpool_31: -1687566740256903563
+      pixel_whirlpool_32: -1983596431231579851
+      pixel_whirlpool_33: -2877829370563477948
+      pixel_whirlpool_34: 5564418943132872416
+      pixel_whirlpool_35: -6652445759536783082
+      pixel_whirlpool_36: 1069551260137737282
+      pixel_whirlpool_37: 8773757570984339610
+      pixel_whirlpool_38: 3531753308920312833
+      pixel_whirlpool_39: 1358634754858403537
+      pixel_whirlpool_4: 6544507028162892633
+      pixel_whirlpool_40: -1316395518088794111
+      pixel_whirlpool_41: 8324664462799321758
+      pixel_whirlpool_42: -664012015445781988
+      pixel_whirlpool_43: 6130238387850658011
+      pixel_whirlpool_44: 7218463422807347006
+      pixel_whirlpool_45: -1212468679803925022
+      pixel_whirlpool_46: 2604023807379312303
+      pixel_whirlpool_47: -8792973491548656856
+      pixel_whirlpool_48: -7526722730224553606
+      pixel_whirlpool_49: 2909395231792598439
+      pixel_whirlpool_5: 4060664366533737380
+      pixel_whirlpool_50: -8693497123305916793
+      pixel_whirlpool_51: -8355625552436067362
+      pixel_whirlpool_52: 6532995381568152727
+      pixel_whirlpool_53: -1336660157561261893
+      pixel_whirlpool_54: -8511507658061380455
+      pixel_whirlpool_55: 5013947198043235028
+      pixel_whirlpool_56: -2985944583688328743
+      pixel_whirlpool_57: 147019919506460865
+      pixel_whirlpool_58: -5471968322007026448
+      pixel_whirlpool_59: 3271969214022033109
+      pixel_whirlpool_6: 2574842381889037892
+      pixel_whirlpool_60: -6390166201480600511
+      pixel_whirlpool_61: -2389298366564780393
+      pixel_whirlpool_62: 1186712352223551331
+      pixel_whirlpool_63: -2585203648710053402
+      pixel_whirlpool_64: -3092670832538150516
+      pixel_whirlpool_65: 8192014423301096752
+      pixel_whirlpool_66: 3202030117638696456
+      pixel_whirlpool_67: -2625756748834569056
+      pixel_whirlpool_68: -7229765504803165448
+      pixel_whirlpool_69: 6693469454451918023
+      pixel_whirlpool_7: 5494692077881076141
+      pixel_whirlpool_70: 1861510558301365217
+      pixel_whirlpool_71: 1631938565288482798
+      pixel_whirlpool_72: 1343932176626364545
+      pixel_whirlpool_73: 1908585793144704476
+      pixel_whirlpool_74: -3447899689068855985
+      pixel_whirlpool_75: 1012935929822675354
+      pixel_whirlpool_76: 3731751466406519259
+      pixel_whirlpool_77: -730473401886306188
+      pixel_whirlpool_78: -1800854654819186673
+      pixel_whirlpool_79: 4180299100371680216
+      pixel_whirlpool_8: 5656610114755266268
+      pixel_whirlpool_80: -3355583074086717895
+      pixel_whirlpool_81: 1040305300171791456
+      pixel_whirlpool_82: -6240357102992135736
+      pixel_whirlpool_83: -6867194092371622316
+      pixel_whirlpool_84: 4290330477435954678
+      pixel_whirlpool_85: -7859227332764115885
+      pixel_whirlpool_86: -3100004061851113307
+      pixel_whirlpool_87: 4675469874906077532
+      pixel_whirlpool_88: -434724932382705521
+      pixel_whirlpool_89: -7193513822640226464
+      pixel_whirlpool_9: 4951917742470811717
+      pixel_whirlpool_90: 48021743128261260
+      pixel_whirlpool_91: -1967454550794103866
+      pixel_whirlpool_92: -3908501864940180790
+      pixel_whirlpool_93: -7301109527506478079
+      pixel_whirlpool_94: 139701738475377082
+      pixel_whirlpool_95: 455431301767471322
+      pixel_whirlpool_96: -1039578994397362628
+      pixel_whirlpool_97: 4165963125501777893
+      pixel_whirlpool_98: 2164393840529433270
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

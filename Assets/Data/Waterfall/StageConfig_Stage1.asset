@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f91960674e0aa145a22375bbea67649, type: 3}
+  m_Name: StageConfig_Stage1
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Waterfall.StageConfigSO
+  stageName: Stage 1 - Rapid Ascent
+  totalChunks: 10
+  chunkHeight: 15
+  subroomCatalog: {fileID: 11400000, guid: 8e5c8267f0812b24ea57655e585352f9, type: 2}
+  startChunkPool:
+  - {fileID: 11400000, guid: d5442072c24057849808497911b00ca6, type: 2}
+  middleChunkPool:
+  - {fileID: 11400000, guid: 181585d50d6ff4644a46d5c106b4bb49, type: 2}
+  - {fileID: 11400000, guid: 94008586c4c63ef4e922cf4f3663141d, type: 2}
+  - {fileID: 11400000, guid: 401cb29613a25e34d9c3fb99e1f91d3e, type: 2}
+  - {fileID: 11400000, guid: 33ce9e91d9f4e724696e2ecf6dbb253e, type: 2}
+  endChunkPool:
+  - {fileID: 11400000, guid: f6e0fa8e0c5c6a0489153075250c7291, type: 2}
+  fixedChunks:
+  - chunkIndex: 6
+    chunkPool:
+    - {fileID: 11400000, guid: a29c4e32f5666764eb5e4b6358ee53ca, type: 2}
+    - {fileID: 11400000, guid: 61322694f45ac0043a729b33232e401f, type: 2}
+  difficultyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0.42857143
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 8
+      value: 4
+      inSlope: 0.42857143
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 500fb486028f7a249b928a784c502329, type: 3}
+  m_Name: ShopConfig_Default
+  m_EditorClassIdentifier: Assembly-CSharp::KoiGame.Shop.ShopConfig
+  priceIncreasePerStage: 5
+  tiers:
+  - basePrice: 20
+    items:
+    - maxHealth: 1
+      maxCharges: 0
+    - maxHealth: 0
+      maxCharges: 1
+  - basePrice: 40
+    items:
+    - maxHealth: 2
+      maxCharges: 0
+    - maxHealth: 0
+      maxCharges: 2
+  - basePrice: 50
+    items:
+    - maxHealth: 1
+      maxCharges: 1
